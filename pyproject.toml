@@ -57,6 +57,7 @@ Repository = "https://github.com/christopher-burke/python-scripts"
 Issues = "https://github.com/christopher-burke/python-scripts/issues"
 
 [project.scripts]
+cb-scripts = "cb_scripts.cli:main"
 action_verb = "cb_scripts.cli:action_verb"
 breathe = "cb_scripts.cli:breathe"
 clipboardhistory = "cb_scripts.cli:clipboardhistory"

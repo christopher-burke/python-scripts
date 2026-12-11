@@ -4,26 +4,29 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
 import subprocess
+import sys
+from collections.abc import Sequence
 from functools import partial
 from pathlib import Path
-
-from jinja2 import Environment, FileSystemLoader
 
 
 def load_template():
     """Load the README Jinja2 template."""
+    from jinja2 import Environment, FileSystemLoader
+
     template_dir = Path(__file__).resolve().parent / "data" / "templates"
     file_loader = FileSystemLoader(template_dir)
-    env = Environment(loader=file_loader)
+    env = Environment(loader=file_loader, keep_trailing_newline=True)
     return env.get_template("readme_template.md")
 
 
-def tracked_files(branch: str = "main") -> set[str]:
-    """Return the set of git-tracked file paths on the given branch."""
+def tracked_files() -> set[str]:
+    """Return the set of git-tracked file paths in the repository."""
     result = subprocess.run(
-        ["git", "ls-tree", "-r", branch, "--name-only"],
+        ["git", "ls-files"],
         capture_output=True,
         text=True,
         check=True,
@@ -68,26 +71,57 @@ def search_dir(
     return scripts
 
 
+def render_readme(base_path: Path | None = None) -> str:
+    """Render README.md content from tracked Python scripts."""
+    root = base_path or Path.cwd()
+    files = tracked_files()
+    script_paths = sorted(
+        i for i in search_dir(root, root, files, ".py") if not i.startswith("tests/")
+    )
+    scripts = list(map(partial(process, root), script_paths))
+
+    for script in scripts:
+        script["display"] = script["name"].replace("_", r"\_")
+
+    template = load_template()
+    return str(template.render(scripts=scripts))
+
+
 def write_readme(scripts: list[dict[str, str]]) -> None:
     """Render and write README.md."""
     template = load_template()
     Path("README.md").write_text(template.render(scripts=scripts), encoding="utf-8")
 
 
-def main() -> None:
-    """Create README.md from tracked Python scripts."""
-    base_path = Path.cwd()
-    files = tracked_files()
-    script_paths = sorted(
-        i
-        for i in search_dir(base_path, base_path, files, ".py")
-        if not i.startswith("tests/")
+def main(argv: Sequence[str] | None = None) -> None:
+    """Create or verify README.md from tracked Python scripts."""
+    parser = argparse.ArgumentParser(
+        prog="python -m cb_scripts.readme",
+        description="Generate or verify README.md from tracked Python scripts.",
     )
-    scripts = list(map(partial(process, base_path), script_paths))
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Check that README.md is up to date without modifying it.",
+    )
+    args = parser.parse_args(argv)
 
-    for script in scripts:
-        script["display"] = script["name"].replace("_", r"\_")
-    write_readme(scripts)
+    rendered = render_readme(Path.cwd())
+    readme_path = Path("README.md")
+
+    if args.check:
+        current = (
+            readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+        )
+        if current != rendered:
+            print(
+                "README.md is out of date. Run 'python -m cb_scripts.readme' to update it.",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
+        return
+
+    readme_path.write_text(rendered, encoding="utf-8")
 
 
 if __name__ == "__main__":

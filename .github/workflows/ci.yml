@@ -25,8 +25,8 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install Ruff and mypy
-        run: python -m pip install --upgrade pip "ruff>=0.9" "mypy>=1.14" "pytest>=8.0"
+      - name: Install Ruff, mypy, and README deps
+        run: python -m pip install --upgrade pip "ruff>=0.9" "mypy>=1.14" "pytest>=8.0" jinja2
 
       - name: Check lint
         run: ruff check .
@@ -36,6 +36,9 @@ jobs:
 
       - name: Typecheck typed modules
         run: mypy
+
+      - name: Check README is up to date
+        run: python -m cb_scripts.readme --check
 
   test:
     name: Test (Python ${{ matrix.python-version }})
@@ -79,6 +82,9 @@ jobs:
       - name: Install built wheel and smoke-test CLI entry points
         run: |
           python -m pip install dist/*.whl
+          cb-scripts --version
+          cb-scripts --help
+          cb-scripts greet
           action_verb
           greet
           next_action

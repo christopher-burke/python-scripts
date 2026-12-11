@@ -98,3 +98,36 @@ def test_randompw_default_and_custom_length(capsys: pytest.CaptureFixture[str]) 
 def test_randompw_invalid_length_exits() -> None:
     with pytest.raises(SystemExit):
         cli.randompw(["not-a-number"])
+
+
+def test_umbrella_cli_dispatches_subcommands(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    cli.main(["action-verb"])
+    assert capsys.readouterr().out.strip()
+
+    cli.main(["action_verb"])
+    assert capsys.readouterr().out.strip()
+
+    cli.main(["next-action"])
+    assert capsys.readouterr().out.strip().startswith("You could ")
+
+    cli.main(["randompw", "10"])
+    assert len(capsys.readouterr().out.rstrip("\n")) == 10
+
+    with mock.patch("cb_scripts.cli._run_hourchime") as mock_chime:
+        cli.main(["hourchime", "ding.wav", "--at", ":30"])
+    mock_chime.assert_called_once_with("ding.wav", ":30")
+
+
+def test_umbrella_cli_version_and_missing_subcommand(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main(["--version"])
+    assert exc_info.value.code == 0
+    assert "cb-scripts" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit) as missing_exc:
+        cli.main([])
+    assert missing_exc.value.code != 0

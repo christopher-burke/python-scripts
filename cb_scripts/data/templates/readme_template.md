@@ -20,10 +20,11 @@ Optional extras are available for specialized scripts: `readme`, `web`, `images`
 
 ## CLI Commands
 
-Installing the package exposes the following console commands:
+Use the unified `cb-scripts` command (`cb-scripts --help`, `cb-scripts <subcommand>`) or invoke any command directly:
 
 | Command | Description |
 | --- | --- |
+| `cb-scripts <subcommand>` | Unified CLI dispatcher for all commands below (`--help`, `--version`). |
 | `action_verb` | Print a random action verb. |
 | `breathe` | Run a rhythmic breathing loop (`Ctrl+C` to stop). |
 | `clipboardhistory` | Log clipboard changes to `~/clipboard_history.json`. |
@@ -36,9 +37,14 @@ Installing the package exposes the following console commands:
 ## Development
 
 ```bash
+# Optional: enable pre-commit hooks for automatic Ruff checks on commit
+pre-commit install
+
 ruff check .
 ruff format --check .
+mypy
 pytest
+python -m cb_scripts.readme --check
 ```
 
 ## Scripts

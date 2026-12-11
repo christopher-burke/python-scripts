@@ -72,3 +72,23 @@ def test_action_verb_load_respects_key_argument(tmp_path: Path) -> None:
 
     result = action_verb.load(action_verb_json=str(custom_json), key="CUSTOM")
     assert result == ["BUILD", "SHIP"]
+
+
+def test_readme_check_passes_and_detects_stale(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from cb_scripts import readme
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "README.md").write_text("# Fresh\n", encoding="utf-8")
+
+    with mock.patch.object(readme, "render_readme", return_value="# Fresh\n"):
+        readme.main(["--check"])
+
+    with (
+        mock.patch.object(readme, "render_readme", return_value="# Updated\n"),
+        pytest.raises(SystemExit) as exc_info,
+    ):
+        readme.main(["--check"])
+    assert exc_info.value.code == 1
