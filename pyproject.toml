@@ -34,8 +34,21 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "mypy>=1.14",
     "pytest>=8.0",
+    "pytest-cov>=6.0",
     "ruff>=0.9",
+]
+readme = [
+    "jinja2",
+]
+web = [
+    "aiohttp",
+    "flask",
+]
+images = [
+    "imageio",
+    "pillow",
 ]
 
 [project.urls]
@@ -89,3 +102,18 @@ ignore = [
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+files = [
+    "cb_scripts/cli.py",
+    "cb_scripts/clipboard_history.py",
+    "cb_scripts/hour_chime.py",
+    "cb_scripts/random_password_gen.py",
+    "cb_scripts/readme.py",
+    "tests/test_cli.py",
+    "tests/test_cli_modules.py",
+]

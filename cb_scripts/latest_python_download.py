@@ -5,7 +5,7 @@
 import sys
 from urllib.request import urlopen
 
-from latest_python_FTP_version import latest
+from cb_scripts.latest_python_FTP_version import latest
 
 
 def get_python(filename, url):

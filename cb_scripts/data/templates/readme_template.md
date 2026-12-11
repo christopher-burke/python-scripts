@@ -1,10 +1,51 @@
-# Python scripts
+# Python Scripts
 
-These are python scripts I have created, modified or used. Some scripts are for fun, while others have valuable use in production.
+[![CI](https://github.com/christopher-burke/python-scripts/actions/workflows/ci.yml/badge.svg)](https://github.com/christopher-burke/python-scripts/actions/workflows/ci.yml)
 
-There's now {{scripts|length}} python file{%if scripts|length > 1%}s{% endif %} in this repo.
+These are Python scripts I have created, modified, or used. Some scripts are for fun, while others have practical use in day-to-day workflows.
 
-| Script  | DocString |
-| ------------- | ------------- |
-{% for x in scripts %}|<a href="./{{x.name}}">{{x.display}}</a>|{{x.docstring}}|
+## Installation
+
+Requires Python 3.10+.
+
+```bash
+# Install the package and CLI commands
+pip install .
+
+# Or install in editable mode with dev tools (pytest, ruff, mypy)
+pip install -e ".[dev]"
+```
+
+Optional extras are available for specialized scripts: `readme`, `web`, `images`.
+
+## CLI Commands
+
+Installing the package exposes the following console commands:
+
+| Command | Description |
+| --- | --- |
+| `action_verb` | Print a random action verb. |
+| `breathe` | Run a rhythmic breathing loop (`Ctrl+C` to stop). |
+| `clipboardhistory` | Log clipboard changes to `~/clipboard_history.json`. |
+| `greet` | Print a time-of-day greeting. |
+| `hourchime <sound_file> [--at :00]` | Play a sound file every hour (macOS `afplay`). |
+| `next_action` | Suggest a random next activity. |
+| `programming_quote` | Fetch and print a random programming quote. |
+| `randompw [length]` | Generate a cryptographically secure random password (default length: 20). |
+
+## Development
+
+```bash
+ruff check .
+ruff format --check .
+pytest
+```
+
+## Scripts
+
+There {% if scripts|length == 1 %}is{% else %}are{% endif %} now {{ scripts|length }} Python file{% if scripts|length != 1 %}s{% endif %} in this repo.
+
+| Script | DocString |
+| --- | --- |
+{% for x in scripts %}|<a href="./{{ x.name }}">{{ x.display }}</a>|{{ x.docstring }}|
 {% endfor %}

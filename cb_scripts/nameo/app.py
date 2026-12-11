@@ -1,5 +1,6 @@
-from drum import bingo_drum
 from flask import Flask, render_template
+
+from cb_scripts.nameo.drum import bingo_drum
 
 app = Flask(__name__)
 

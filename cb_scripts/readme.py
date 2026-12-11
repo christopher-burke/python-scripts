@@ -1,91 +1,89 @@
 #!/usr/bin/env python3
 
-"""Generate the README.md file a repo."""
+"""Generate the README.md file for the repo."""
+
+from __future__ import annotations
 
 import ast
+import subprocess
 from functools import partial
-from pathlib import Path, PosixPath
-from shlex import quote
-from subprocess import PIPE, Popen
+from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
 
 def load_template():
-    file_loader = FileSystemLoader("cb_scripts/data/templates")
+    """Load the README Jinja2 template."""
+    template_dir = Path(__file__).resolve().parent / "data" / "templates"
+    file_loader = FileSystemLoader(template_dir)
     env = Environment(loader=file_loader)
-    template = env.get_template("readme_template.md")
-    return template
+    return env.get_template("readme_template.md")
 
 
-def git_ls_tree(branch: str = "main"):
-    """Return the git ls-tree command."""
-    branch = quote(branch)
-    return f"git ls-tree -r {branch} --name-only"
+def tracked_files(branch: str = "main") -> set[str]:
+    """Return the set of git-tracked file paths on the given branch."""
+    result = subprocess.run(
+        ["git", "ls-tree", "-r", branch, "--name-only"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return {line for line in result.stdout.splitlines() if line}
 
 
-def tracked_files():
-    git_cmd = git_ls_tree()
-    files = Popen(git_cmd, shell=True, stdout=PIPE).stdout.read()
-    files = files.decode().split("\n")
-    return files
-
-
-def get_value(value):
-    """Get the first line of docstring, if None default return."""
+def get_value(value: str | None) -> str | None:
+    """Get the first line of a docstring, or None if missing."""
     if value:
-        return value.split("\n")[0]
-    else:
-        return None
+        return value.splitlines()[0]
+    return None
 
 
-def process(path, name):
-    """Github Markdown table format for name and docstring."""
-    d = {}
-    path = path / name
-    with open(path.as_posix()) as fd:
-        file_contents = fd.read()
+def process(base_path: Path, name: str) -> dict[str, str]:
+    """Extract module path and first docstring line for the README table."""
+    file_path = base_path / name
+    file_contents = file_path.read_text(encoding="utf-8")
     module = ast.parse(file_contents)
     docstring = ast.get_docstring(module)
     docstring_line = get_value(docstring)
-    d["name"] = name
-    if docstring_line:
-        d["docstring"] = docstring_line
-    else:
-        d["docstring"] = "No docstring provided."
-    return d
+    return {
+        "name": name,
+        "docstring": docstring_line or "No docstring provided.",
+    }
 
 
-def search_dir(d: PosixPath, basepath, files, extension):
-    """Search directories recursively for repo files."""
-    scripts = []
-    for path in d.iterdir():
-        string_path = str(path).replace(basepath, "")[1:]
+def search_dir(
+    directory: Path,
+    basepath: Path,
+    files: set[str],
+    extension: str,
+) -> list[str]:
+    """Search directories recursively for tracked files with the given extension."""
+    scripts: list[str] = []
+    for path in sorted(directory.iterdir()):
+        rel_path = path.relative_to(basepath).as_posix()
         if path.is_dir():
-            recu_scripts = search_dir(path, basepath, files, extension)
-            if recu_scripts:
-                scripts.extend(recu_scripts)
-        if string_path in files and path.suffix == extension:
-            scripts.extend([string_path])
+            scripts.extend(search_dir(path, basepath, files, extension))
+        elif rel_path in files and path.suffix == extension:
+            scripts.append(rel_path)
     return scripts
 
 
-def write_readme(scripts):
-    """Write readme.md file."""
+def write_readme(scripts: list[dict[str, str]]) -> None:
+    """Render and write README.md."""
     template = load_template()
-    with open("README.md", "w") as f:
-        f.write(template.render(scripts=scripts))
+    Path("README.md").write_text(template.render(scripts=scripts), encoding="utf-8")
 
 
-def main():
-    """Create a readme.md file."""
-    p = Path.cwd()
-    path = str(p)
-
+def main() -> None:
+    """Create README.md from tracked Python scripts."""
+    base_path = Path.cwd()
     files = tracked_files()
-    scripts = search_dir(p, path, files, ".py")
-    scripts = [i for i in scripts if "tests/" not in i[:7]]
-    scripts = list(map(partial(process, p), scripts))
+    script_paths = sorted(
+        i
+        for i in search_dir(base_path, base_path, files, ".py")
+        if not i.startswith("tests/")
+    )
+    scripts = list(map(partial(process, base_path), script_paths))
 
     for script in scripts:
         script["display"] = script["name"].replace("_", r"\_")

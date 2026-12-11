@@ -6,7 +6,7 @@
 User enter a number and find all Prime Factors (if there are any) and display them.
 """
 
-from next_prime_number import prime
+from cb_scripts.next_prime_number import prime
 
 
 def prime_factorization(number: int):

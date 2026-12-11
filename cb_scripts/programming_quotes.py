@@ -12,7 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 
-def get_source(debug=False):
+def get_source(debug: bool = False, timeout: float = 10.0):
     """Get the source page of quotes from quotes.cat-v.org/programming.
 
     To limit network requests and read from a local file:
@@ -20,13 +20,14 @@ def get_source(debug=False):
         2. Rename file 'programming_quotes.html' in same directory.
         3. Change debug arg to True.
 
-    :return: String of HTML.
+    :return: HTML content as str (debug) or bytes.
     """
     if debug:
-        with open("programming_quotes.html") as fin:
-            content = fin.read()
-        return content
-    return requests.get("http://quotes.cat-v.org/programming/").content
+        with open("programming_quotes.html", encoding="utf-8") as fin:
+            return fin.read()
+    response = requests.get("http://quotes.cat-v.org/programming/", timeout=timeout)
+    response.raise_for_status()
+    return response.content
 
 
 def find_all_quotes(html):

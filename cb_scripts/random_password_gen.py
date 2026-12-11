@@ -1,26 +1,27 @@
-#! /usr/bin/env python
-"""Class based random password generator.  Uses string, random, sys modules."""
+#!/usr/bin/env python3
+"""Class-based random password generator using secrets and string."""
 
-import random
+from __future__ import annotations
+
+import secrets
 import string
 import sys
+
+ALPHABET = string.ascii_letters + string.digits + string.punctuation
 
 
 class RandomPassword:
     """RandomPassword class."""
 
-    def __init__(self, length=20):
-        """Random Passord class __init__ method."""
+    def __init__(self, length: int = 20) -> None:
+        """Initialize the password generator with a non-negative length."""
+        if length < 0:
+            raise ValueError("Password length must be non-negative.")
         self.length = length
 
-    def password_gen(self):
-        """password_gen method that generates a passwords randomly."""
-        # remove all escape characters
-        x = repr(string.printable.replace(" \t\n\r\x0b\x0c", ""))
-        s = ""
-        for _ in range(self.length):
-            s += random.choice(x)
-        return s
+    def password_gen(self) -> str:
+        """Generate a cryptographically secure random password."""
+        return "".join(secrets.choice(ALPHABET) for _ in range(self.length))
 
 
 if __name__ == "__main__":

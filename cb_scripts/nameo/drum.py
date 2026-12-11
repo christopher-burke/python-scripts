@@ -4,7 +4,7 @@
 
 from random import shuffle
 
-from ball import bingo_balls
+from cb_scripts.nameo.ball import bingo_balls
 
 
 def bingo_drum():

@@ -2,7 +2,7 @@
 
 """Nameo main."""
 
-from caller import BingoCaller
+from cb_scripts.nameo.caller import BingoCaller
 
 if __name__ == "__main__":
     caller = BingoCaller()

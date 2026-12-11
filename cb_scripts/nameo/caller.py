@@ -13,7 +13,7 @@ The Bingo balls letters and numbers:
 import pickle
 from time import sleep
 
-from drum import bingo_drum
+from cb_scripts.nameo.drum import bingo_drum
 
 
 class BingoCaller:

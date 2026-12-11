@@ -14,8 +14,9 @@ from itertools import permutations
 from pprint import pprint
 from random import choice
 
-from ball import bingo_balls
 from jinja2 import Environment, FileSystemLoader
+
+from cb_scripts.nameo.ball import bingo_balls
 
 file_loader = FileSystemLoader("templates")
 env = Environment(loader=file_loader)

@@ -59,7 +59,7 @@ if __name__ == "__main__":
     try:
         url = sys.argv[1]
     except IndexError:
-        from dev_utils import shell
+        from cb_scripts.dev_utils import shell
 
         url = shell("pbpaste").decode("utf-8")
         used_shell = True
