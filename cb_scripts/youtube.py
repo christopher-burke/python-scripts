@@ -9,6 +9,7 @@ Using the YouTube URL:
 """
 
 import re
+import subprocess
 import sys
 
 import requests
@@ -27,7 +28,8 @@ def video_id(url: str) -> str:
 
 def title(url: str) -> str:
     """Return the title of the YouTube video."""
-    r = requests.get(url)
+    r = requests.get(url, timeout=10)
+    r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     return soup.find("title").text
 
@@ -59,14 +61,14 @@ if __name__ == "__main__":
     try:
         url = sys.argv[1]
     except IndexError:
-        from cb_scripts.dev_utils import shell
-
-        url = shell("pbpaste").decode("utf-8")
+        url = subprocess.run(
+            ["pbpaste"], capture_output=True, text=True, check=False
+        ).stdout.strip()
         used_shell = True
 
     output = main(url)
 
     if used_shell:
-        url = shell(f"echo '{output}' | pbcopy").decode("utf-8")
+        subprocess.run(["pbcopy"], input=str(output).encode("utf-8"), check=False)
 
     print(output)

@@ -19,7 +19,7 @@ def git_repos(group: str = "users", user: str = None):
     page = 1
     while True:
         url = URL.format(group, user, page)
-        r = requests.get(url)
+        r = requests.get(url, timeout=10)
         if r.status_code == 200:
             data = r.json()
             for repo in data:

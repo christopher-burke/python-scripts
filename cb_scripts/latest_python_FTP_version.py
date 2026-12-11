@@ -25,7 +25,7 @@ def parse(content):
 
 def latest(url: str) -> str | None:
     """Find the latest python version number."""
-    response = requests.get(url)
+    response = requests.get(url, timeout=10)
     if response.status_code == 200:
         py_versions = sorted(parse(response.content))
         return py_versions[-1]

@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup as soup
 
 def main(feed: str = "http://w1.weather.gov/xml/current_obs/") -> str:
     """Weather feed from weather.gov."""
-    r = requests.get(feed)
+    r = requests.get(feed, timeout=10)
     root = soup(r.text)
     station = root.findAll("station_id")[0].text
     temp = root.findAll("temperature_string")[0].text

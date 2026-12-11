@@ -17,10 +17,11 @@ def two_sums_brute_force(nums: list, target: int, *args, **kwargs):
 
     This is a Brute force method.
     """
-    for i in nums:
-        for j in nums[1:]:
-            if i + j == target:
-                return f"[{nums.index(i)}, {nums.index(j)}]"
+    for i, val_i in enumerate(nums):
+        for j in range(i + 1, len(nums)):
+            if val_i + nums[j] == target:
+                return f"[{i}, {j}]"
+    return "No two sum solution"
 
 
 def two_sums(nums: list, target: int, *args, **kwargs):
@@ -28,12 +29,13 @@ def two_sums(nums: list, target: int, *args, **kwargs):
 
     This uses python dictionaries.
     """
-    map_ = dict(zip(nums, range(len(nums)), strict=True))
+    seen: dict[int, int] = {}
 
-    for key, value in map_.items():
-        complement = target - key
-        if complement in map_.keys():
-            return f"[{value}, {map_[complement]}]"
+    for index, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return f"[{seen[complement]}, {index}]"
+        seen[num] = index
 
     return "No two sum solution"
 

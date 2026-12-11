@@ -22,7 +22,7 @@ def title(content):
 
 async def fetch(url):
     """Async function to get URL."""
-    r = requests.get(url)
+    r = requests.get(url, timeout=10)
     return r
 
 

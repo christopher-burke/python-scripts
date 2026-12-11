@@ -66,7 +66,7 @@ class SiteChecker:
         True - Site is up. OK response.
         False - Site is down.
         """
-        r = requests.get(url)
+        r = requests.get(url, timeout=10)
         return r.status_code == requests.codes.ok
 
     @staticmethod

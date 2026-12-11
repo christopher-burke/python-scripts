@@ -12,7 +12,7 @@ def get_meaning(word):
         + "translate?from=eng&dest=eng&"
         + f"format=json&phrase={word}&pretty=true"
     )
-    r = requests.get(url)
+    r = requests.get(url, timeout=10)
     result = r.json()
     meaning = result["tuc"][0]["meanings"][0]["text"]
     return meaning

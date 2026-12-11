@@ -18,7 +18,7 @@ def get_external_ip():
 def get_location_data(ip_address):
     """Return the location data of ip_address."""
     location_data_url = f"http://ipinfo.io/{ip_address}/json"
-    response = requests.get(location_data_url)
+    response = requests.get(location_data_url, timeout=10)
     data = response.json()
     return data
 

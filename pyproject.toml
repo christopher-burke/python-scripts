@@ -111,9 +111,12 @@ warn_redundant_casts = true
 files = [
     "cb_scripts/cli.py",
     "cb_scripts/clipboard_history.py",
+    "cb_scripts/dev_utils.py",
     "cb_scripts/hour_chime.py",
     "cb_scripts/random_password_gen.py",
     "cb_scripts/readme.py",
+    "cb_scripts/superbowl_numbers.py",
     "tests/test_cli.py",
     "tests/test_cli_modules.py",
+    "tests/test_bugfixes.py",
 ]

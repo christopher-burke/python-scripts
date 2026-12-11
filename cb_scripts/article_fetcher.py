@@ -82,7 +82,7 @@ class Parser:
 
 async def fetch(url):
     """Async function to get URL."""
-    r = requests.get(url)
+    r = requests.get(url, timeout=10)
     await asyncio.sleep(0.000000001)
     return r
 

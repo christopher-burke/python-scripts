@@ -30,7 +30,7 @@ def get_url():
 def main():
     """Get the url page and find all the url links."""
     url = get_url()
-    page = requests.get(url)
+    page = requests.get(url, timeout=10)
     html = page.text
     links = re.findall(URL_REGEX, html, re.I)
     for link in set(links):

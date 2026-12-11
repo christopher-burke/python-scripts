@@ -18,7 +18,7 @@ IFTTT_URL = f"https://maker.ifttt.com/trigger/{IFTTT_EVENT}/with/key/{IFTTT_KEY}
 def post_ifttt(value):
     """Post value IFTTT trigger."""
     data = {"value1": value}
-    requests.post(IFTTT_URL, json=data)
+    requests.post(IFTTT_URL, json=data, timeout=10)
 
 
 if __name__ == "__main__":

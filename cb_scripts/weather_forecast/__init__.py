@@ -41,7 +41,7 @@ class WeatherData:
         self.forecast_daily = self.forecast_daily_data()
 
     def request_data(self, url):
-        response = requests.get(url)
+        response = requests.get(url, timeout=10)
         results = json.loads(response.content)
 
         return results

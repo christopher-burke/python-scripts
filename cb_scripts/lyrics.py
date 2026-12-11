@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 def main(artist: str, song: str):
     """Return the lyrics to the artist and song provided."""
     base_url = f"https://www.azlyrics.com/lyrics/{artist}/{song}.html"
-    response = requests.get(f"{base_url}")
+    response = requests.get(f"{base_url}", timeout=10)
     soup = BeautifulSoup(response.text, "lxml")
     elements = soup.find_all(["a", "b", "h1", "script", "small", "span", "title"])
     hidden = soup.select(".hidden")

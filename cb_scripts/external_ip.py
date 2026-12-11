@@ -12,7 +12,7 @@ IP_ADDRESS_REGEX = r"((?:\d{1,3}\.){3}\d{1,3})"
 
 def external_ip(site):
     """Get the external IP address."""
-    r = requests.get(site)
+    r = requests.get(site, timeout=10)
     if r.status_code == 200:
         ip_address = re.findall(IP_ADDRESS_REGEX, r.text, re.I | re.M)[0]
     else:

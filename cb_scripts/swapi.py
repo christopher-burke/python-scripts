@@ -21,7 +21,7 @@ def crawl(link):
     This crawler is set to find all characters in
     Revenge of the Sith (https://swapi.co/api/films/6/).
     """
-    response = requests.get(link)
+    response = requests.get(link, timeout=10)
     results = json.loads(response.content)
     logging.info("results: %s", results)
     for character in results["results"]:

@@ -20,7 +20,7 @@ from nltk.corpus import stopwords
 
 def get_url_text(url, selector):
     """Use requests and get HTML for a page."""
-    r = requests.get(url)
+    r = requests.get(url, timeout=10)
     soup = BeautifulSoup(r.text, "html.parser")
     return soup.select(f"{selector}")[0].text
 

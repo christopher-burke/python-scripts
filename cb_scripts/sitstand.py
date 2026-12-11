@@ -19,8 +19,9 @@ logging.basicConfig(level=logging.DEBUG)
 def say(phrase):
     """Say the time and phrase, using the macOS 'say' command."""
     now = datetime.now().strftime("%I:%M %p")
-    Popen(f'say "It\'s {now}! {phrase}".', shell=True, stdout=PIPE)
-    logging.debug(f'say "It\'s {now}! {phrase}".')
+    message = f"It's {now}! {phrase}."
+    Popen(["say", message], stdout=PIPE)
+    logging.debug("say %s", message)
 
 
 def sitdown(interval=600):

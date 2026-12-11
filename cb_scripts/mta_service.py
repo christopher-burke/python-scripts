@@ -1,41 +1,37 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 """Python Script to get the status of MTA Service."""
 
 import sys
-import urllib
+from urllib.request import urlopen
 from xml.etree.ElementTree import parse
 
 
-def main(line_name):
-    # Open the MTA.info url and read the data.
-    u = urllib.urlopen("http://www.mta.info/status/serviceStatus.txt")
-    data = u.read()
+def main(line_name: str) -> None:
+    """Fetch MTA service status XML and write an HTML report for line_name."""
+    with urlopen("http://www.mta.info/status/serviceStatus.txt", timeout=10) as u:
+        data = u.read()
 
-    # Create file serviceStatus.xml and write data.
-    f = open("serviceStatus.xml", "wb")
-    f.write(data)
-    f.close()
+    with open("serviceStatus.xml", "wb") as f:
+        f.write(data)
 
-    # Parse the serviceStatus.xml anf find all that match line_name
     doc = parse("serviceStatus.xml")
     subway = doc.findall("subway")
     lines = subway[0].findall("line")
     try:
         train_line = [
-            line for line in lines if line.find("name").text.find(line_name) > 0
+            line for line in lines if line_name in (line.find("name").text or "")
         ][0]
     except IndexError:
         print("No Service Status on mta.info")
         sys.exit(0)
 
-    #
     _train = {
-        "name": train_line.find("name").text,
-        "status": train_line.find("status").text,
-        "Date": train_line.find("Date").text,
-        "Time": train_line.find("Time").text,
-        "text": (train_line.find("text").text or "").encode("utf-8"),
+        "name": train_line.find("name").text or "",
+        "status": train_line.find("status").text or "",
+        "Date": train_line.find("Date").text or "",
+        "Time": train_line.find("Time").text or "",
+        "text": train_line.find("text").text or "",
     }
 
     html = """
@@ -54,11 +50,11 @@ def main(line_name):
     </html>
     """
 
-    print(html.format(**_train))
+    rendered = html.format(**_train)
+    print(rendered)
 
-    f = open(f"current_{line_name}_train_status.html", "wb")
-    f.write(html.format(**_train))
-    f.close()
+    with open(f"current_{line_name}_train_status.html", "w", encoding="utf-8") as f:
+        f.write(rendered)
 
 
 if __name__ == "__main__":
