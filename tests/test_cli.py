@@ -131,3 +131,46 @@ def test_umbrella_cli_version_and_missing_subcommand(
     with pytest.raises(SystemExit) as missing_exc:
         cli.main([])
     assert missing_exc.value.code != 0
+
+
+def test_umbrella_cli_group1_generators(capsys: pytest.CaptureFixture[str]) -> None:
+    cli.main(["wordle-starter"])
+    word = capsys.readouterr().out.strip()
+    assert len(word) == 5
+    assert word.isalpha()
+
+    cli.main(["random-name", "--count", "3"])
+    names = capsys.readouterr().out.strip().splitlines()
+    assert len(names) == 3
+    assert all(len(name.split()) >= 2 for name in names)
+
+    cli.main(["stpatty"])
+    blessing = capsys.readouterr().out.strip()
+    assert "Happy St.Patrick's Day" in blessing
+
+    cli.main(["roll-dice", "--sides", "20", "--count", "4"])
+    rolls = [int(x) for x in capsys.readouterr().out.strip().splitlines()]
+    assert len(rolls) == 4
+    assert all(1 <= r <= 20 for r in rolls)
+
+    cli.main(["coin-flip"])
+    assert capsys.readouterr().out.strip() in {"HEADS", "TAILS"}
+
+    cli.main(["coin-flip", "5"])
+    multi = capsys.readouterr().out.strip()
+    assert "HEADS:" in multi and "TAILS:" in multi
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["random-name", "--count", "0"],
+        ["roll-dice", "--sides", "0"],
+        ["roll-dice", "--count", "-1"],
+        ["coin-flip", "0"],
+    ],
+)
+def test_umbrella_cli_group1_rejects_non_positive_counts(argv: list[str]) -> None:
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main(argv)
+    assert exc_info.value.code != 0

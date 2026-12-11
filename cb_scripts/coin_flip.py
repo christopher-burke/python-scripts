@@ -47,9 +47,5 @@ def main(times):
 
 
 if __name__ == "__main__":
-    try:
-        times = sys.argv[1]
-    except IndexError:
-        times = 1
-    times = int(times)
+    times = int(sys.argv[1]) if len(sys.argv) > 1 else 1
     print(main(times))

@@ -85,6 +85,11 @@ jobs:
           cb-scripts --version
           cb-scripts --help
           cb-scripts greet
+          cb-scripts wordle-starter
+          cb-scripts random-name
+          cb-scripts stpatty
+          cb-scripts roll-dice --sides 20
+          cb-scripts coin-flip 5
           action_verb
           greet
           next_action

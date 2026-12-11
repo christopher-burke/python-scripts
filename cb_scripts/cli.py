@@ -101,6 +101,47 @@ def _run_randompw(length: int) -> None:
     print(RandomPassword(length).password_gen())
 
 
+def _positive_int(value: str) -> int:
+    parsed = int(value)
+    if parsed < 1:
+        raise argparse.ArgumentTypeError("value must be >= 1")
+    return parsed
+
+
+def wordle_starter() -> None:
+    """Print a random Wordle starter word."""
+    from cb_scripts.wordle_starter import main as get_wordle_starter
+
+    print(get_wordle_starter())
+
+
+def _run_random_name(count: int = 1) -> None:
+    from cb_scripts.random_name import main as get_random_name
+
+    for _ in range(count):
+        print(get_random_name())
+
+
+def stpatty() -> None:
+    """Print a random St. Patrick's Day blessing."""
+    from cb_scripts.stpatty import main as get_blessing
+
+    print(get_blessing())
+
+
+def _run_roll_dice(sides: int = 6, count: int = 1) -> None:
+    from cb_scripts.roll_dice import roll_dice as do_roll_dice
+
+    for _ in range(count):
+        print(do_roll_dice(sides=sides))
+
+
+def _run_coin_flip(times: int = 1) -> None:
+    from cb_scripts.coin_flip import main as do_coin_flip
+
+    print(do_coin_flip(times))
+
+
 def randompw(argv: Sequence[str] | None = None) -> None:
     """Generate and print a random password."""
     parser = argparse.ArgumentParser(
@@ -194,6 +235,68 @@ def build_parser() -> argparse.ArgumentParser:
         help="Password length (default: 20).",
     )
     p_pw.set_defaults(func=lambda args: _run_randompw(args.length))
+
+    p_wordle = subparsers.add_parser(
+        "wordle-starter",
+        aliases=["wordle_starter"],
+        help="Print a random Wordle starter word.",
+    )
+    p_wordle.set_defaults(func=lambda _args: wordle_starter())
+
+    p_name = subparsers.add_parser(
+        "random-name",
+        aliases=["random_name"],
+        help="Generate one or more random names.",
+    )
+    p_name.add_argument(
+        "-n",
+        "--count",
+        type=_positive_int,
+        default=1,
+        help="Number of names to generate (default: 1).",
+    )
+    p_name.set_defaults(func=lambda args: _run_random_name(args.count))
+
+    p_stpatty = subparsers.add_parser(
+        "stpatty",
+        help="Print a random St. Patrick's Day blessing.",
+    )
+    p_stpatty.set_defaults(func=lambda _args: stpatty())
+
+    p_dice = subparsers.add_parser(
+        "roll-dice",
+        aliases=["roll_dice"],
+        help="Roll one or more dice.",
+    )
+    p_dice.add_argument(
+        "-s",
+        "--sides",
+        type=_positive_int,
+        default=6,
+        help="Number of sides per die (default: 6).",
+    )
+    p_dice.add_argument(
+        "-n",
+        "--count",
+        type=_positive_int,
+        default=1,
+        help="Number of rolls (default: 1).",
+    )
+    p_dice.set_defaults(func=lambda args: _run_roll_dice(args.sides, args.count))
+
+    p_coin = subparsers.add_parser(
+        "coin-flip",
+        aliases=["coin_flip"],
+        help="Flip a coin one or more times.",
+    )
+    p_coin.add_argument(
+        "times",
+        nargs="?",
+        type=_positive_int,
+        default=1,
+        help="Number of coin flips (default: 1).",
+    )
+    p_coin.set_defaults(func=lambda args: _run_coin_flip(args.times))
 
     return parser
 

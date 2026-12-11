@@ -33,6 +33,11 @@ Use the unified `cb-scripts` command (`cb-scripts --help`, `cb-scripts <subcomma
 | `next_action` | Suggest a random next activity. |
 | `programming_quote` | Fetch and print a random programming quote. |
 | `randompw [length]` | Generate a cryptographically secure random password (default length: 20). |
+| `cb-scripts wordle-starter` | Print a random 5-letter Wordle starter word. |
+| `cb-scripts random-name [-n COUNT]` | Generate one or more random names. |
+| `cb-scripts stpatty` | Print a random St. Patrick's Day blessing. |
+| `cb-scripts roll-dice [-s SIDES] [-n COUNT]` | Roll one or more dice (default: 1d6). |
+| `cb-scripts coin-flip [times]` | Flip a coin one or more times. |
 
 ## Development
 

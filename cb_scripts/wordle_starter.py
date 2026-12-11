@@ -10,12 +10,12 @@ URL: https://www.nytimes.com/games/wordle/index.html
 """
 
 import json
-from collections.abc import Iterable
+from collections.abc import Sequence
 from pathlib import Path
 from random import choice
 
 
-def _load_wordle_list() -> list:
+def _load_wordle_list() -> list[str]:
     """Load json word file to object."""
     base_dir = Path(__file__).resolve().parent
     with open(f"{base_dir}/data/json/wordle_list.json", encoding="utf-8") as f:
@@ -23,9 +23,9 @@ def _load_wordle_list() -> list:
     return data
 
 
-def _choose_random(iterable: Iterable) -> str:
-    """Random choose from iterable."""
-    return choice(iterable)
+def _choose_random(sequence: Sequence[str]) -> str:
+    """Random choose from sequence."""
+    return choice(sequence)
 
 
 def main() -> str:
