@@ -2,7 +2,6 @@
 
 """Rock, Paper, scissors."""
 
-
 from random import choice
 
 
@@ -29,10 +28,12 @@ def game(computer_input: str, player_input: str):
 
     if computer == player:
         return "TIE"
-    if results in [("ROCK", "PAPER"),
-                   ("PAPER", "SCISSORS"),
-                   ("SCISSORS", "ROCK"), ]:
-        return f"You win!"
+    if results in [
+        ("ROCK", "PAPER"),
+        ("PAPER", "SCISSORS"),
+        ("SCISSORS", "ROCK"),
+    ]:
+        return "You win!"
     else:
         return "Computer wins."
 
@@ -40,8 +41,7 @@ def game(computer_input: str, player_input: str):
 def main():
     """Run the game."""
     while True:
-        result = game(computer_input=computer(),
-                      player_input=player())
+        result = game(computer_input=computer(), player_input=player())
         print(f"{result}")
         if result != "TIE":
             break

@@ -2,9 +2,9 @@
 
 """Bingo Drum class."""
 
+from random import shuffle
 
 from ball import bingo_balls
-from random import shuffle
 
 
 def bingo_drum():

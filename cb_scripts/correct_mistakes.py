@@ -20,7 +20,6 @@ You only have to handle the following mistakes:
 * I is misinterpreted as 1
 """
 
-
 import re
 
 
@@ -28,9 +27,9 @@ class Corrections:
     """Corrections Class."""
 
     corrections_map = {
-        '5': 'S',
-        '0': 'O',
-        '1': 'I',
+        "5": "S",
+        "0": "O",
+        "1": "I",
     }
 
     @classmethod
@@ -46,12 +45,14 @@ class Corrections:
 
 def main():
     """Correct Mistakes Main function."""
-    word_list = ['0UTD00R5',
-                 '1NL1NE',
-                 '0NL1NE',
-                 '1NPUT',
-                 '501L',
-                 '01L5', ]
+    word_list = [
+        "0UTD00R5",
+        "1NL1NE",
+        "0NL1NE",
+        "1NPUT",
+        "501L",
+        "01L5",
+    ]
     for word in word_list:
         print(Corrections.correct(word))
 

@@ -2,8 +2,8 @@
 
 """Rotational Cipher."""
 
-import sys
 import logging
+import sys
 
 logging.basicConfig(level=logging.DEBUG)
 
@@ -33,7 +33,7 @@ def letter_index(i):
 
 def apply_cipher(input_str, cipher):
     """Apply cipher to an input string."""
-    cipher_text = ''
+    cipher_text = ""
     for ltr in input_str:
         if ltr.isupper():
             case = str.upper
@@ -62,12 +62,22 @@ if __name__ == "__main__":
 
     try:
         if sys.argv[3]:
-            logging.debug('Running tests.')
-            assert apply_cipher('omg', create_cipher(5)) == 'trl'
-            assert apply_cipher('AbC', create_cipher(0)) == 'AbC'
-            assert apply_cipher('Awesome', create_cipher(26)) == 'Awesome'
-            assert apply_cipher('Pack my box with five dozen liquor jugs.', create_cipher(13)) == 'Cnpx zl obk jvgu svir qbmra yvdhbe whtf.'
-            assert apply_cipher('Cnpx zl obk jvgu svir qbmra yvdhbe whtf.', create_cipher(13)) == 'Pack my box with five dozen liquor jugs.'
+            logging.debug("Running tests.")
+            assert apply_cipher("omg", create_cipher(5)) == "trl"
+            assert apply_cipher("AbC", create_cipher(0)) == "AbC"
+            assert apply_cipher("Awesome", create_cipher(26)) == "Awesome"
+            assert (
+                apply_cipher(
+                    "Pack my box with five dozen liquor jugs.", create_cipher(13)
+                )
+                == "Cnpx zl obk jvgu svir qbmra yvdhbe whtf."
+            )
+            assert (
+                apply_cipher(
+                    "Cnpx zl obk jvgu svir qbmra yvdhbe whtf.", create_cipher(13)
+                )
+                == "Pack my box with five dozen liquor jugs."
+            )
             logging.debug("Pass")
     except IndexError:
         pass

@@ -2,24 +2,24 @@
 
 """Convert CSV file to JSON file."""
 
-import sys
-import json
 import csv
+import json
+import sys
 
 
 def make_json(in_file):
     """Read CSV file, create a JSON list."""
-    with open(in_file, 'r') as infile:
+    with open(in_file) as infile:
         line = infile.readline()
-        fieldnames = line.strip().split(',')
+        fieldnames = line.strip().split(",")
         reader = csv.DictReader(infile, fieldnames)
         return [json.dumps(row) for row in reader]
 
 
 if __name__ == "__main__":
     in_file = sys.argv[1]
-    out_file = sys.argv[1].split(".")[0] + '.json'
-    with open(out_file, 'w') as outfile:
+    out_file = sys.argv[1].split(".")[0] + ".json"
+    with open(out_file, "w") as outfile:
         outfile.write("[")
         outfile.write(",\n".join(make_json(in_file)))
         outfile.write("]")

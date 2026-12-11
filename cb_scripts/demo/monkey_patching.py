@@ -5,11 +5,11 @@
 
 class MyClass:
     def my_method():
-        print('My Method.')
+        print("My Method.")
 
 
 def monkey_patch():
-    print('Monkey patch method.')
+    print("Monkey patch method.")
 
 
 def main():
@@ -20,5 +20,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-    print('Changes in the behavior of my_method in MyClass using'
-          ' the function monkey_patch().')
+    print(
+        "Changes in the behavior of my_method in MyClass using"
+        " the function monkey_patch()."
+    )

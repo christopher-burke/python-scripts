@@ -2,16 +2,16 @@
 
 """Take a Screenshot."""
 
-import os
-import pyscreeze
 from datetime import datetime
+
+import pyscreeze
 
 
 def screenshot():
     """Take a screenshot."""
-    filename = f'{datetime.now()}'
+    filename = f"{datetime.now()}"
     pyscreeze.screenshot(filename + ".png")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     screenshot()

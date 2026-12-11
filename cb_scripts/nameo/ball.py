@@ -2,39 +2,38 @@
 
 """Bingo ball class.
 
-    The Bingo balls letters and numbers:
-        * "B" (numbers 1–15)
-        * "I" (numbers 16–30)
-        * "N" (numbers 31–45)
-        * "G" (numbers 46–60)
-        * "O" (numbers 61–75)
+The Bingo balls letters and numbers:
+    * "B" (numbers 1–15)
+    * "I" (numbers 16–30)
+    * "N" (numbers 31–45)
+    * "G" (numbers 46–60)
+    * "O" (numbers 61–75)
 """
 
 
 class BingoBall:
     """Bingo Ball."""
-    def __init__(self,letter,number):
+
+    def __init__(self, letter, number):
         self.letter = letter
         self.number = number
 
     def __str__(self):
-        return f'{self.letter}{self.number}'
+        return f"{self.letter}{self.number}"
 
     def __repr__(self):
-        return f'{self.__class__.__name__}({self.letter}, {self.number})'
+        return f"{self.__class__.__name__}({self.letter}, {self.number})"
 
 
 def letters():
     """Bingo Ball letter generator."""
     letters = "BINGO"
-    for letter in letters:
-        yield letter
+    yield from letters
 
 
 def numbers():
     """Bingo Ball values generator."""
-    for number in range(1, 76):
-        yield number
+    yield from range(1, 76)
 
 
 def bingo_balls():

@@ -5,9 +5,8 @@
 import os
 import socket
 
-
 COMPUTER_NAME = socket.gethostname()
-VIRTUAL_ENV = os.path.join(os.environ['HOME'], '.virtualenvs/')
+VIRTUAL_ENV = os.path.join(os.environ["HOME"], ".virtualenvs/")
 
 
 for x in os.listdir(VIRTUAL_ENV):

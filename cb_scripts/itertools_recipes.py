@@ -11,9 +11,19 @@ https://docs.python.org/3/library/itertools.html#itertools-recipes
 import collections
 import operator
 import random
-from itertools import islice, chain, count, groupby, \
-    repeat, cycle, starmap, tee, zip_longest, filterfalse, \
-    combinations
+from itertools import (
+    chain,
+    combinations,
+    count,
+    cycle,
+    filterfalse,
+    groupby,
+    islice,
+    repeat,
+    starmap,
+    tee,
+    zip_longest,
+)
 
 
 def take(n, iterable):
@@ -101,7 +111,7 @@ def pairwise(iterable):
     "s -> (s0,s1), (s1,s2), (s2, s3), ..."
     a, b = tee(iterable)
     next(b, None)
-    return zip(a, b)
+    return zip(a, b, strict=False)
 
 
 def grouper(iterable, n, fillvalue=None):
@@ -127,7 +137,7 @@ def roundrobin(*iterables):
 
 
 def partition(pred, iterable):
-    'Use a predicate to partition entries into false entries and true entries'
+    "Use a predicate to partition entries into false entries and true entries"
     # partition(is_odd, range(10)) --> 0 2 4 6 8   and  1 3 5 7 9
     t1, t2 = tee(iterable)
     return filterfalse(pred, t1), filter(pred, t2)
@@ -136,7 +146,7 @@ def partition(pred, iterable):
 def powerset(iterable):
     "powerset([1,2,3]) --> () (1,) (2,) (3,) (1,2) (1,3) (2,3) (1,2,3)"
     s = list(iterable)
-    return chain.from_iterable(combinations(s, r) for r in range(len(s)+1))
+    return chain.from_iterable(combinations(s, r) for r in range(len(s) + 1))
 
 
 def unique_everseen(iterable, key=None):
@@ -165,7 +175,7 @@ def unique_justseen(iterable, key=None):
 
 
 def iter_except(func, exception, first=None):
-    """ Call a function repeatedly until an exception is raised.
+    """Call a function repeatedly until an exception is raised.
 
     Converts a call-until-exception interface to an iterator interface.
     Like builtins.iter(func, sentinel) but uses an exception instead
@@ -181,7 +191,7 @@ def iter_except(func, exception, first=None):
     """
     try:
         if first is not None:
-            yield first()            # For database APIs needing an initial cast to db.first()
+            yield first()  # For database APIs needing an initial cast to db.first()
         while True:
             yield func()
     except exception:
@@ -232,14 +242,14 @@ def random_combination_with_replacement(iterable, r):
 
 
 def nth_combination(iterable, r, index):
-    'Equivalent to list(combinations(iterable, r))[index]'
+    "Equivalent to list(combinations(iterable, r))[index]"
     pool = tuple(iterable)
     n = len(pool)
     if r < 0 or r > n:
         raise ValueError
     c = 1
-    k = min(r, n-r)
-    for i in range(1, k+1):
+    k = min(r, n - r)
+    for i in range(1, k + 1):
         c = c * (n - k + i) // i
     if index < 0:
         index += c
@@ -247,11 +257,11 @@ def nth_combination(iterable, r, index):
         raise IndexError
     result = []
     while r:
-        c, n, r = c*r//n, n-1, r-1
+        c, n, r = c * r // n, n - 1, r - 1
         while index >= c:
             index -= c
-            c, n = c*(n-r)//n, n-1
-        result.append(pool[-1-n])
+            c, n = c * (n - r) // n, n - 1
+        result.append(pool[-1 - n])
     return tuple(result)
 
 

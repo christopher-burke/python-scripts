@@ -6,11 +6,12 @@ Program to move and click mouse to keep computer session alive.
 Group policy for Screensaver/Locking of workstation.
 
 """
+
 import platform
 import sys
 
-if platform.system().lower() == 'windows':
-    from ctypes import Structure, windll, c_uint, sizeof, byref
+if platform.system().lower() == "windows":
+    from ctypes import Structure, byref, c_uint, sizeof, windll
     from time import sleep
 else:
     print("This script is intended for Windows OS.")
@@ -19,8 +20,8 @@ else:
 
 class LASTINPUTINFO(Structure):
     _fields_ = [
-        ('cbSize', c_uint),
-        ('dwTime', c_uint),
+        ("cbSize", c_uint),
+        ("dwTime", c_uint),
     ]
 
 

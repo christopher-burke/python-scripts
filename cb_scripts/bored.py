@@ -6,7 +6,6 @@ import json
 from contextlib import closing
 from urllib.request import urlopen
 
-
 BOREDAPI_URL = "https://www.boredapi.com/api/activity/"
 
 
@@ -22,7 +21,7 @@ def random_activity() -> str:
     """Get random activity."""
     action = closing(urlopen(BOREDAPI_URL))
     with action as response:
-        output = response.read().decode('utf-8')
+        output = response.read().decode("utf-8")
     return output
 
 

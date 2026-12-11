@@ -23,11 +23,11 @@ Requires pyautogui
     pip3 install pyautogui
 """
 
-
 try:
     import pyautogui
 except ImportError:
     import sys
+
     print(__doc__)
     sys.exit(0)
 

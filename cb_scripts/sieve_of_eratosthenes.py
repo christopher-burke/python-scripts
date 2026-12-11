@@ -36,7 +36,7 @@ class SieveOfEratosthenes:
 
     def __repr__(self):
         """Return the SieveOfEratosthenes magic __repr__."""
-        return f'SieveOfEratosthenes(limit={self.limit})'
+        return f"SieveOfEratosthenes(limit={self.limit})"
 
 
 def main():

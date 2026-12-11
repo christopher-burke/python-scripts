@@ -1,12 +1,12 @@
 #!/usr/bin/python
-# -*- coding: utf-8 -*-
 
 """Print the calendars for last, this, and next
 month to display on the desktop."""
 
 import calendar
-from termcolor import colored
 from datetime import datetime
+
+from termcolor import colored
 
 
 class GeekToolCalendar:
@@ -19,18 +19,18 @@ class GeekToolCalendar:
         self.year = now.year
         self.month = now.month
         self.day = now.day
-        self.format_string = str('%s' + '%3s' * 6)
+        self.format_string = str("%s" + "%3s" * 6)
 
     def spaces(self, digit):
         """Pass."""
         if digit == "0":
             return "  "
         else:
-            return '%2s' % (digit)
+            return f"{digit:>2}"
 
     def color(self, today_string):
         """Pass."""
-        return colored(today_string, 'grey', 'on_yellow')
+        return colored(today_string, "grey", "on_yellow")
 
     def return_print_month(self, year, month):
         """Yield the last, this and next month."""
@@ -48,23 +48,32 @@ class GeekToolCalendar:
         # Print the Month Header form the pmonth object.
         pmonth = calendar.month(self.year, self.month)
         mcal = calendar.monthcalendar
-        print(pmonth[str(pmonth).index('\n') + 22].upper(),)
+        print(
+            pmonth[str(pmonth).index("\n") + 22].upper(),
+        )
         # For each list (week) in mcal list.
         for week in mcal(self.year, self.month):
             try:
                 # Try to find the current day.
                 ind = week.index(self.day)
                 week.pop(ind)
-                output_date = '%2s'
+                output_date = "%2s"
                 date = self.color(output_date % (self.day))
                 if ind == 0:
-                    insert = '{0}'
+                    insert = "{0}"
                 else:
-                    insert = ' {0}'
+                    insert = " {0}"
                 week.insert(ind, insert.format(date))
-                print(str(self.format_string % tuple([self.spaces(str(day)) for day in week])))
+                print(
+                    str(
+                        self.format_string
+                        % tuple([self.spaces(str(day)) for day in week])
+                    )
+                )
             except ValueError:
-                print(self.format_string % tuple([self.spaces(str(day)) for day in week]))
+                print(
+                    self.format_string % tuple([self.spaces(str(day)) for day in week])
+                )
         print()  # Print new line
 
     def print_month(self, yr, mon, multi=True, pass_mon=1, future_mon=1):

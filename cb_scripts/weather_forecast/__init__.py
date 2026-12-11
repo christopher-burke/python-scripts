@@ -2,13 +2,13 @@
 
 """Weather from OpenWeatherMap."""
 
-import os
-import requests
 import json
+import os
+from dataclasses import asdict, dataclass
 from datetime import datetime
+
+import requests
 from dateutil import tz
-from dataclasses import dataclass, asdict
-from pprint import pprint
 
 
 class Weather:
@@ -21,17 +21,20 @@ class WeatherData:
     """Weather from OpenWeatherMap."""
 
     def __init__(self, units="imperial"):
-        self.weather_api_key = os.environ['OPEN_WEATHER_API']
-        self.postal_code = os.environ['POSTAL_CODE']
-        self.base_url = 'https://api.openweathermap.org/data/2.5'
+        self.weather_api_key = os.environ["OPEN_WEATHER_API"]
+        self.postal_code = os.environ["POSTAL_CODE"]
+        self.base_url = "https://api.openweathermap.org/data/2.5"
         self.units = units
 
         self.url = "".join(
-            [f"{self.base_url}",
-             "{}",
-             f"?zip={self.postal_code},us&",
-             f"APPID={self.weather_api_key}",
-             f"&units={self.units}", ])
+            [
+                f"{self.base_url}",
+                "{}",
+                f"?zip={self.postal_code},us&",
+                f"APPID={self.weather_api_key}",
+                f"&units={self.units}",
+            ]
+        )
 
         self.current = self.current_data()
         self.forecast_hourly = self.forecast_hourly_data()
@@ -86,30 +89,36 @@ class WeatherDataDay:
         utc = utc.replace(tzinfo=from_zone)
         self.datetime_local = utc.astimezone(to_zone)
         self.today = self.todays_weather()
-        self.datetime_local = self.datetime_local.strftime('%A, %B %d')
+        self.datetime_local = self.datetime_local.strftime("%A, %B %d")
 
 
 def parse_weather_data(data):
-    datetime_utc = data['dt']
-    datetime_local = data['dt']
-    main_description = data['weather'][0]['main']
-    description = data['weather'][0]['description']
-    icon = data['weather'][0]['icon']
+    datetime_utc = data["dt"]
+    datetime_local = data["dt"]
+    main_description = data["weather"][0]["main"]
+    description = data["weather"][0]["description"]
+    icon = data["weather"][0]["icon"]
     try:
-        temp_current = data['temp']['day']
-        temp_hi_low = {'high': data['temp']['max'],
-                       'low': data['temp']['min'], }
-        wind = data['speed']
+        temp_current = data["temp"]["day"]
+        temp_hi_low = {
+            "high": data["temp"]["max"],
+            "low": data["temp"]["min"],
+        }
+        wind = data["speed"]
         sun = None
-        humidity = data['humidity']
+        humidity = data["humidity"]
     except KeyError:
-        temp_current = data['main']['temp']
-        temp_hi_low = {'high': data['main']['temp_max'],
-                       'low': data['main']['temp_min'], }
-        wind = data['wind']['speed']
-        sun = {'rise': data['sys']['sunrise'],
-               'set': data['sys']['sunset'], }
-        humidity = data['main']['humidity']
+        temp_current = data["main"]["temp"]
+        temp_hi_low = {
+            "high": data["main"]["temp_max"],
+            "low": data["main"]["temp_min"],
+        }
+        wind = data["wind"]["speed"]
+        sun = {
+            "rise": data["sys"]["sunrise"],
+            "set": data["sys"]["sunset"],
+        }
+        humidity = data["main"]["humidity"]
     wd = WeatherDataDay(
         datetime_utc=datetime_utc,
         datetime_local=datetime_local,
@@ -120,7 +129,7 @@ def parse_weather_data(data):
         temp_hi_low=temp_hi_low,
         wind=wind,
         sun=sun,
-        humidity=humidity
+        humidity=humidity,
     )
     return wd
 
@@ -131,13 +140,14 @@ def data(get_api_data):
     For testing I used pickle to
     """
     import pickle
+
     GET_API_DATA = get_api_data
     if GET_API_DATA:
         weather_data = WeatherData()
-        with open('today_weather_data.tmp', 'wb+')as f:
+        with open("today_weather_data.tmp", "wb+") as f:
             pickle.dump(weather_data, f)
     else:
-        with open('today_weather_data.tmp', 'rb') as f:
+        with open("today_weather_data.tmp", "rb") as f:
             weather_data = pickle.load(f)
     return weather_data
 
@@ -146,13 +156,13 @@ def main():
     """Get Weather Data."""
     weather_data = data(get_api_data=True)
     current_data = parse_weather_data(weather_data.current)
-    forecast_data = [asdict(parse_weather_data(data))
-                     for data in weather_data.forecast_daily['list']]
+    forecast_data = [
+        asdict(parse_weather_data(data)) for data in weather_data.forecast_daily["list"]
+    ]
 
-    return Weather(current=asdict(current_data),
-                   forecast=forecast_data)
+    return Weather(current=asdict(current_data), forecast=forecast_data)
 
 
 if __name__ == "__main__":
-    with open('data.json', 'w') as fout:
+    with open("data.json", "w") as fout:
         json.dump(main().__dict__, fout, indent=4)

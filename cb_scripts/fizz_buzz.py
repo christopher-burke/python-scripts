@@ -9,6 +9,7 @@ and for the multiples of five print Buzz.
 For numbers which are multiples of both three and five print FizzBuzz
 """
 
+
 def fizz_buzz(input_number, fizz=3, buzz=5):
     """Fizz Buzz function.
 

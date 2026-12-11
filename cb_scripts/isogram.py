@@ -9,5 +9,5 @@ def isogram(word):
     :param: word - string.
     :return: True word is isogram and False otherwise.
     """
-    word_list = [l for l in word.lower() if l.isalpha()]
+    word_list = [ch for ch in word.lower() if ch.isalpha()]
     return len(set(word_list)) == len(word_list)

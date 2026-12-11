@@ -2,19 +2,18 @@
 
 """Lock the Screen."""
 
-from subprocess import Popen, PIPE
 from platform import system
-
+from subprocess import PIPE, Popen
 
 os_lock_commands = {
-    'darwin':
-        ['/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession',
-         '-suspend',
-         ],
-    'linux':
-        ['gnome-screensaver-command',
-         '--lock',
-         ],
+    "darwin": [
+        "/System/Library/CoreServices/Menu Extras/User.menu/Contents/Resources/CGSession",
+        "-suspend",
+    ],
+    "linux": [
+        "gnome-screensaver-command",
+        "--lock",
+    ],
 }
 
 
@@ -24,8 +23,9 @@ def lock_screen():
     For macOS, Linux or Windows operating systems.
     """
     os_system = system().lower()
-    if os_system == 'windows':
+    if os_system == "windows":
         import ctypes
+
         ctypes.windll.user32.LockWorkStation()
     else:
         command = os_lock_commands[os_system]

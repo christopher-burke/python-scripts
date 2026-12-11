@@ -5,17 +5,16 @@
 Create a file that logs the text copied to the clipboard.
 """
 
-
-import pyperclip
-from collections import namedtuple
-from datetime import datetime
-import time
-import pathlib
 import json
 import os
+import pathlib
+import time
+from collections import namedtuple
+from datetime import datetime
 
+import pyperclip
 
-CopiedItem = namedtuple('CopiedItem', ['text', 'date', 'time'])
+CopiedItem = namedtuple("CopiedItem", ["text", "date", "time"])
 
 
 def write(item: CopiedItem):
@@ -25,9 +24,9 @@ def write(item: CopiedItem):
 
     :return: None
     """
-    clipboard_history_file = pathlib.Path.home() / 'clipboard_history.json'
+    clipboard_history_file = pathlib.Path.home() / "clipboard_history.json"
     try:
-        with open(f'{clipboard_history_file}', 'a') as fout:
+        with open(f"{clipboard_history_file}", "a") as fout:
             fout.seek(fout.tell() - 1, os.SEEK_SET)
             fout.truncate()
             fout.write(",")
@@ -36,7 +35,7 @@ def write(item: CopiedItem):
     except FileNotFoundError:
         # Create a new file.
         # Run if there is no clipboard history file found.
-        with open(f'{clipboard_history_file}', 'w') as fout:
+        with open(f"{clipboard_history_file}", "w") as fout:
             fout.write("[")
             json.dump(item._asdict(), fout, indent=4)
             fout.write("]")
@@ -50,9 +49,11 @@ def main():
         if new_value != copy_value:
             copy_value = new_value
             now = datetime.now()
-            cp = CopiedItem(text=copy_value,
-                            date=now.date().strftime('%Y-%m-%d'),
-                            time=now.time().strftime('%I:%M:%S%p'))
+            cp = CopiedItem(
+                text=copy_value,
+                date=now.date().strftime("%Y-%m-%d"),
+                time=now.time().strftime("%I:%M:%S%p"),
+            )
             write(cp)
         time.sleep(0.1)
 

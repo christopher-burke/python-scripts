@@ -5,7 +5,6 @@
 A useful tool to make quick Markdown lists out of text.
 """
 
-
 from textwrap import dedent, indent
 
 

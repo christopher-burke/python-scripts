@@ -5,11 +5,10 @@
 Games won tracker.
 """
 
-
-from dataclasses import dataclass, asdict
 import json
 import sys
-# from datetime import date
+from dataclasses import asdict, dataclass
+from datetime import date
 
 
 @dataclass
@@ -39,7 +38,7 @@ class Results:
 
 def load():
     """Load data from json file."""
-    with open('game_on.json') as json_file:
+    with open("game_on.json") as json_file:
         data = json.load(json_file)
 
     return data
@@ -47,7 +46,7 @@ def load():
 
 def write(data, *args, **kwargs):
     """Write data to the json file."""
-    with open('game_on.json', 'w') as json_file:
+    with open("game_on.json", "w") as json_file:
         json.dump(data, json_file)
     return True
 
@@ -61,9 +60,9 @@ if __name__ == "__main__":
     if not len(sys.argv) < 1:
         exit(0)
 
-    match = Match('Name')  # -g "Name"
-    p1 = Player('Player 1')  # -p1 "Name"
-    p2 = Player('Player 2')  # -p1 "Name"
+    match = Match("Name")  # -g "Name"
+    p1 = Player("Player 1")  # -p1 "Name"
+    p2 = Player("Player 2")  # -p1 "Name"
     r1 = Results(match, p1, 2)  # -r1 2
     r2 = Results(match, p2, 12)  # -r2 2
 
@@ -72,4 +71,4 @@ if __name__ == "__main__":
 
     data = {}
 
-    data['result'] = [asdict(r1), asdict(r2)]
+    data["result"] = [asdict(r1), asdict(r2)]

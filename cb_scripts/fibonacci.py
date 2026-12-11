@@ -2,18 +2,16 @@
 
 """Fibonacci."""
 
-
-from functools import lru_cache
 import timeit
-
 from datetime import datetime as dt
+from functools import lru_cache
 
 
 @lru_cache(maxsize=1000)
 def fibonacci(x):
     """Fibonacci of a number."""
     # Type Error
-    if type(x) != int:
+    if type(x) is not int:
         raise TypeError("x is not a positive integer.")
     # Value Error
     if x < 0:
@@ -42,7 +40,7 @@ if __name__ == "__main__":
 
     start2 = dt.now()
     fg = fibonacci_gen()
-    for x in range(1, 1000):
+    for _ in range(1, 1000):
         print(next(fg))
     end2 = dt.now()
 
@@ -53,7 +51,7 @@ if __name__ == "__main__":
     x = 1000
     def fibonacci(x):
         # Type Error
-        if type(x) != int:
+        if type(x) is not int:
             raise TypeError("x is not a positive integer.")
         # Value Error
         if x < 0:

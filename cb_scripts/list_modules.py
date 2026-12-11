@@ -3,9 +3,9 @@
 
 """List modules used in Python files."""
 
-import sys
 import pathlib
 import re
+import sys
 from collections import Counter
 
 
@@ -14,7 +14,7 @@ def find_imports(file_content: str, distinct: bool) -> set:
 
     Search the `import ..` and `from .. import ..` for package names.
     """
-    IMPORT_REGEX = r'^[\s]*(?:import|(?P<type>from))\s+(?P<module>\w*)(?(type)\s+import\s+(?:.*)|(?:.*))$'
+    IMPORT_REGEX = r"^[\s]*(?:import|(?P<type>from))\s+(?P<module>\w*)(?(type)\s+import\s+(?:.*)|(?:.*))$"
     imports = re.findall(IMPORT_REGEX, file_content, re.I | re.M)
     imports = [_[1] for _ in imports]
     if distinct:
@@ -53,8 +53,8 @@ def main(directory: str, distinct: bool):
     """Find all packages and print to console."""
     packages = package_collection(distinct)
     for path in search_dir(directory):
-        if path.as_posix().rpartition('.')[-1] == 'py':
-            with open(path.as_posix(), 'r') as f:
+        if path.as_posix().rpartition(".")[-1] == "py":
+            with open(path.as_posix()) as f:
                 file_content = "".join(f.readlines())
             if distinct:
                 packages = packages | find_imports(file_content, distinct)

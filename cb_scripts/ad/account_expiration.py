@@ -17,9 +17,8 @@ A value of 0 or 0x7FFFFFFFFFFFFFFF (9223372036854775807) indicates that the acco
 # v / 864000000000.0 - 109207)
 """
 
-from datetime import datetime as dt
 import math
-
+from datetime import datetime as dt
 
 ACCOUNT_EXPIRATION_DATE = dt(1601, 1, 1, 0, 0, 0)
 now = dt.now()
@@ -35,7 +34,7 @@ def main(nanos=None):
         nanos = now
     value = calculate_nanoseconds(from_=ACCOUNT_EXPIRATION_DATE, to_=nanos)
     value = math.floor(value)
-    print(f'{value:f}'.split('.')[0])
+    print(f"{value:f}".split(".")[0])
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 import fnmatch
 from pathlib import Path
 
-PATTERN = '*.py'
+PATTERN = "*.py"
 HOME_DIR = Path.home()
 SEARCH_DRIVE = HOME_DIR
 matches = 0
@@ -21,8 +21,11 @@ def search(path, pattern):
     """
     global matches
     directories = [dir_ for dir_ in path.iterdir() if dir_.is_dir()]
-    files = [file_.as_posix() for file_ in path.iterdir()
-             if file_.is_file() and fnmatch.fnmatchcase(file_.name, pattern)]
+    files = [
+        file_.as_posix()
+        for file_ in path.iterdir()
+        if file_.is_file() and fnmatch.fnmatchcase(file_.name, pattern)
+    ]
     if files:
         matches += len(files)
         print("\n".join(files))

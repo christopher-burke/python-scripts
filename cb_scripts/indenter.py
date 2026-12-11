@@ -26,30 +26,31 @@ class Indenter:
 
     def __repr__(self):
         """Indentor repr."""
-        return f'{self.__class__.__name__}()'
+        return f"{self.__class__.__name__}()"
 
     def __str__(self):
         """Indentor str."""
-        return f'{self.level}'
+        return f"{self.level}"
 
     def print_text(self, text):
         """Print the text at the current level."""
-        print(f'{self.level * "    "}{text}')
+        print(f"{self.level * '    '}{text}")
 
     def return_text(self, text):
         """Return the text at the current level."""
-        return f'{self.level * "    "}{text}'
+        return f"{self.level * '    '}{text}"
 
 
 def main():
     """Return programming quote using Indenter."""
     with Indenter() as indent:
-        indent.print_text('Premature optimization, that’s like a sneeze. '
-                          'Premature abstraction is like ebola; '
-                          'it makes my eyes bleed.'
-                          )
+        indent.print_text(
+            "Premature optimization, that’s like a sneeze. "
+            "Premature abstraction is like ebola; "
+            "it makes my eyes bleed."
+        )
         with indent:
-            indent.print_text('— Christer Ericson')
+            indent.print_text("— Christer Ericson")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
 
 """Rhythmic breathing."""
 
-from time import sleep
 import sys
+from time import sleep
 
 
 def breathe(inhale_time: int = 4, exhale_time: int = 6):
@@ -12,15 +12,15 @@ def breathe(inhale_time: int = 4, exhale_time: int = 6):
     inhale_time int time in seconds.
     exhale_time int time in seconds.
     """
-    for _ in range(0, inhale_time+1):
-        sys.stdout.write('\r')
-        sys.stdout.write("[BREATH IN ] {}".format(_))
+    for _ in range(0, inhale_time + 1):
+        sys.stdout.write("\r")
+        sys.stdout.write(f"[BREATH IN ] {_}")
         sys.stdout.flush()
         sleep(1)
 
-    for _ in reversed(range(0, exhale_time+1)):
-        sys.stdout.write('\r')
-        sys.stdout.write("[BREATH OUT] {}".format(_))
+    for _ in reversed(range(0, exhale_time + 1)):
+        sys.stdout.write("\r")
+        sys.stdout.write(f"[BREATH OUT] {_}")
         sys.stdout.flush()
         sleep(1)
 

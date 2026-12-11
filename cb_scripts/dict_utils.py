@@ -6,11 +6,11 @@ Dictionary Utilities.
 """
 
 from functools import reduce
-from operator import mul, add, sub
+from operator import add, mul, sub
 
 
 def create_power_dict(length=1):
-    return {x: x**x for x in range(1, length+1)}
+    return {x: x**x for x in range(1, length + 1)}
 
 
 def operate(func, *dicts):
@@ -26,9 +26,16 @@ def combine(d1, d2):
 
 
 if __name__ == "__main__":
-
-    d1 = {'a': 1, 'b': 2, 'c': 3, }
-    d2 = {'d': 4, 'e': 5, 'f': 6, }
+    d1 = {
+        "a": 1,
+        "b": 2,
+        "c": 3,
+    }
+    d2 = {
+        "d": 4,
+        "e": 5,
+        "f": 6,
+    }
 
     print(combine(d1, d2))
 

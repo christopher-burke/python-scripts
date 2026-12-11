@@ -9,6 +9,7 @@ requires dateutil package:
 import sys
 import time
 from datetime import datetime
+
 from dateutil import relativedelta
 
 
@@ -16,7 +17,7 @@ def print_time_since(date):
     """Print the time since in a while True loop."""
     while True:
         output = time_since(date)
-        print(output, end='\r')
+        print(output, end="\r")
         time.sleep(0.1)
 
 
@@ -31,8 +32,10 @@ def time_since(date):
     minutes = difference.minutes
     seconds = difference.seconds
 
-    return f'\t{years:02} years, {months:02} months, {days:02} days ' \
-        f'{hours:02}:{minutes:02}:{seconds:02}'
+    return (
+        f"\t{years:02} years, {months:02} months, {days:02} days "
+        f"{hours:02}:{minutes:02}:{seconds:02}"
+    )
 
 
 if __name__ == "__main__":

@@ -24,4 +24,12 @@ if __name__ == "__main__":
     sample = [[1, 2, 3], [4, 5, 6], [7]]
     assert list(flatten(sample)) == list(chain(*[[1, 2, 3], [4, 5, 6], [7]]))
     assert flatten_as_list(sample) == [1, 2, 3, 4, 5, 6, 7]
-    assert flatten_as_tuple(sample) == (1, 2, 3, 4, 5, 6, 7,)
+    assert flatten_as_tuple(sample) == (
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+    )

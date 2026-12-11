@@ -30,14 +30,14 @@ class MyTextWrapper:
 
         if shorten:
             self.max_lines = 1
-            shorten_text = ' '.join(self.text.strip().split())
+            shorten_text = " ".join(self.text.strip().split())
         else:
             self.max_lines = None
             shorten_text = None
 
         if width != self.width or bool(self.max_lines) is shorten:
             self.width = width
-            self._renew(**{'width': self.width, 'max_lines': self.max_lines})
+            self._renew(**{"width": self.width, "max_lines": self.max_lines})
 
         text = shorten_text if shorten_text else self.text
 
@@ -64,7 +64,6 @@ class MyTextWrapper:
 
     def __repr__(self):
         """__repr__ of MyTextWrapper."""
-        self.__class__.__name__
         return f"{self.__class__.__name__}('''{self.text}''')"
 
     def __str__(self):

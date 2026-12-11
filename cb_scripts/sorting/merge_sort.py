@@ -31,8 +31,8 @@ def merge_sort(array):
     if length <= 1:
         return array
 
-    l1 = merge_sort(array[:length//2])
-    l2 = merge_sort(array[length//2:])
+    l1 = merge_sort(array[: length // 2])
+    l2 = merge_sort(array[length // 2 :])
 
     return merge(l1, l2)
 

@@ -23,14 +23,14 @@ class SimpleCipher:
 
 if __name__ == "__main__":
     sc = SimpleCipher()
-    text = 'This is a sample text input.'
-    key = '01234567'
+    text = "This is a sample text input."
+    key = "01234567"
     cipher_text = sc.encrypt(text=text, key=key)
     dec_text = sc.decrypt(cipher_text=cipher_text, key=key)
 
-    print('Sample of SimpleCipher')
+    print("Sample of SimpleCipher")
     print()
-    print(f'Text = {text}')
-    print(f'Key = {key}')
-    print(f'cipher_text = {cipher_text}')
-    print(f'dec_text = {dec_text}')
+    print(f"Text = {text}")
+    print(f"Key = {key}")
+    print(f"cipher_text = {cipher_text}")
+    print(f"dec_text = {dec_text}")

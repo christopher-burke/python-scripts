@@ -2,15 +2,14 @@
 
 """Script to tell me to Sitdown and Standup throughout the day."""
 
-
+import logging
 import signal
 import sys
-import time
-from subprocess import Popen, PIPE
-from datetime import datetime
 import threading
+import time
+from datetime import datetime
+from subprocess import PIPE, Popen
 
-import logging
 logging.getLogger(name=__name__)
 logging.basicConfig(level=logging.DEBUG)
 # To disable debug, un-comment out bottom line.
@@ -20,8 +19,8 @@ logging.basicConfig(level=logging.DEBUG)
 def say(phrase):
     """Say the time and phrase, using the macOS 'say' command."""
     now = datetime.now().strftime("%I:%M %p")
-    Popen(f"say \"It's {now}! {phrase}\".", shell=True, stdout=PIPE)
-    logging.debug(f"say \"It's {now}! {phrase}\".")
+    Popen(f'say "It\'s {now}! {phrase}".', shell=True, stdout=PIPE)
+    logging.debug(f'say "It\'s {now}! {phrase}".')
 
 
 def sitdown(interval=600):

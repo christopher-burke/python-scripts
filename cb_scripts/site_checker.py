@@ -20,27 +20,29 @@ import time
 
 def import_error(package):
     """Import error message."""
-    return f'{package.capitalize()} package is required.' +\
-        f' Install {package} with pip:' + \
-        f' `pip install {package}`.'
+    return (
+        f"{package.capitalize()} package is required."
+        + f" Install {package} with pip:"
+        + f" `pip install {package}`."
+    )
 
 
 try:
     import requests
 except ImportError:
-    print(import_error('request'))
+    print(import_error("request"))
 
 
 try:
     import schedule
 except ImportError:
-    print(import_error('schedule'))
+    print(import_error("schedule"))
 
 
 class MessageOutput:
     terminal_messages = {
-        True: '{} is up.',
-        False: '{} is down. Check internet connection first.',
+        True: "{} is up.",
+        False: "{} is down. Check internet connection first.",
     }
 
     def _output(self, url, status):
@@ -57,7 +59,6 @@ class MessageOutput:
 
 
 class SiteChecker:
-
     @staticmethod
     def check(url):
         """Check the url, return status of site.
@@ -72,8 +73,9 @@ class SiteChecker:
     def check_test(url):
         """Test function for check. Returns Random True/False."""
         from random import choice
+
         c = choice([True, False])
-        print(f'{c}')
+        print(f"{c}")
         return c
 
 
@@ -89,9 +91,9 @@ def scheduler(url, seconds, test=False):
     status = sc.check
     if test:
         status = sc.check_test
-    schedule.every(seconds).seconds.do(job_func=mo.terminal_output,
-                                       url=url,
-                                       status=status)
+    schedule.every(seconds).seconds.do(
+        job_func=mo.terminal_output, url=url, status=status
+    )
     while True:
         schedule.run_pending()
         time.sleep(1)
@@ -105,4 +107,4 @@ if __name__ == "__main__":
             scheduler(url=url, seconds=int(seconds))
     except (IndexError, ValueError) as e:
         print(e)
-        print(f'python {__file__}.py <url> <interval in seconds>')
+        print(f"python {__file__}.py <url> <interval in seconds>")

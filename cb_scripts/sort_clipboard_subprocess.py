@@ -2,13 +2,12 @@
 
 """Sort clipboard using subprocess module."""
 
-
 import subprocess
 
 
 def get_clipboard():
     """Get the clipboard from the pbpaste command."""
-    paste = subprocess.Popen(['pbpaste'], stdout=subprocess.PIPE)
+    paste = subprocess.Popen(["pbpaste"], stdout=subprocess.PIPE)
     paste.wait()
     data = paste.stdout.read()
     return data.decode()
@@ -16,7 +15,7 @@ def get_clipboard():
 
 def set_clipboard(data):
     """Set the clipboard using the pbcopy command."""
-    copy = subprocess.Popen(['pbcopy'], stdin=subprocess.PIPE)
+    copy = subprocess.Popen(["pbcopy"], stdin=subprocess.PIPE)
     copy.stdin.write(data)
     copy.stdin.close()
     return_code = copy.wait()
@@ -25,9 +24,9 @@ def set_clipboard(data):
 
 def sort(data):
     """Sort the data using builtin sorted function."""
-    data_ = str(data).split('\n')
+    data_ = str(data).split("\n")
     data_ = sorted(data_)
-    return str.encode('\n'.join(data_))
+    return str.encode("\n".join(data_))
 
 
 def main():

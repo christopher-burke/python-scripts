@@ -6,8 +6,9 @@ Uses third party library holidays.
 `pip install holidays`
 """
 
-import holidays
 from datetime import date
+
+import holidays
 
 
 def main() -> str:

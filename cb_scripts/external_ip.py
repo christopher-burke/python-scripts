@@ -3,10 +3,11 @@
 
 """External IP - using requests, get the extrenal IP Address."""
 
-import requests
 import re
 
-IP_ADDRESS_REGEX = r'((?:\d{1,3}\.){3}\d{1,3})'
+import requests
+
+IP_ADDRESS_REGEX = r"((?:\d{1,3}\.){3}\d{1,3})"
 
 
 def external_ip(site):
@@ -22,7 +23,7 @@ def external_ip(site):
 
 def main():
     """Run the External IP script."""
-    site = 'https://www.privateinternetaccess.com/pages/whats-my-ip/'
+    site = "https://www.privateinternetaccess.com/pages/whats-my-ip/"
     return external_ip(site)
 
 

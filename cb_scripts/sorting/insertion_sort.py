@@ -2,7 +2,6 @@
 
 """Insertion Sort."""
 
-
 import copy
 
 
@@ -11,8 +10,8 @@ def insertion_sort(A):
     for j in range(1, len(A)):
         key = copy.deepcopy(A[j])
         i = j
-        while i > 0 and A[i-1] > key:  # Zero indexed
-            A[i] = A[i-1]
+        while i > 0 and A[i - 1] > key:  # Zero indexed
+            A[i] = A[i - 1]
             i = i - 1
         A[i] = key
     return A

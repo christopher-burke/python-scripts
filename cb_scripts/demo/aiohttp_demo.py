@@ -3,33 +3,34 @@
 
 """Demo of aiohttp package."""
 
+import asyncio
 
 import aiohttp
-import asyncio
 
 
 async def fetch(session, url):
     """Fetch the url."""
     async with session.get(url) as response:
-        return await response.text(encoding='utf-8')
+        return await response.text(encoding="utf-8")
 
 
 async def task(url):
     """Async task function."""
-    print(f'{url} started.')
+    print(f"{url} started.")
     async with aiohttp.ClientSession() as session:
-        html = await fetch(session, url)
-    print(f'{url} done.')
+        await fetch(session, url)
+    print(f"{url} done.")
 
 
 async def main():
     """Main function."""
     tasks = []
 
-    urls = ('https://news.ycombinator.com/rss',
-            'https://planetpython.org/rss20.xml',
-            'https://python.org',
-            )
+    urls = (
+        "https://news.ycombinator.com/rss",
+        "https://planetpython.org/rss20.xml",
+        "https://python.org",
+    )
 
     for url in urls:
         tasks.append(loop.create_task(task(url)))

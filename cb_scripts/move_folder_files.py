@@ -2,11 +2,10 @@
 
 """Move files to another folder."""
 
-import sys
+import logging
 import os
 import shutil
-import logging
-
+import sys
 
 logging.basicConfig(level=logging.DEBUG)
 

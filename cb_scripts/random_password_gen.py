@@ -1,7 +1,6 @@
 #! /usr/bin/env python
 """Class based random password generator.  Uses string, random, sys modules."""
 
-
 import random
 import string
 import sys
@@ -17,9 +16,9 @@ class RandomPassword:
     def password_gen(self):
         """password_gen method that generates a passwords randomly."""
         # remove all escape characters
-        x = repr(string.printable.replace(' \t\n\r\x0b\x0c', ''))
+        x = repr(string.printable.replace(" \t\n\r\x0b\x0c", ""))
         s = ""
-        for i in range(self.length):
+        for _ in range(self.length):
             s += random.choice(x)
         return s
 

@@ -2,23 +2,23 @@
 
 """Wordle word starter.
 
-Wordle is a daily word game where players have six attempts to guess a 
-five letter word. Feedback for each guess is given in the form of 
+Wordle is a daily word game where players have six attempts to guess a
+five letter word. Feedback for each guess is given in the form of
 colored tiles to indicate if letters match the correct position.
 
 URL: https://www.nytimes.com/games/wordle/index.html
 """
 
 import json
-from random import choice
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable, List
+from random import choice
 
 
-def _load_wordle_list() -> List:
+def _load_wordle_list() -> list:
     """Load json word file to object."""
     base_dir = Path(__file__).resolve().parent
-    with open(f'{base_dir}/data/json/wordle_list.json', 'r', encoding="utf-8") as f:
+    with open(f"{base_dir}/data/json/wordle_list.json", encoding="utf-8") as f:
         data = json.load(f)
     return data
 

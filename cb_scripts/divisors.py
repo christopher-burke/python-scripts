@@ -13,7 +13,7 @@ def divisors(n: int):
     n : int
     returns a list of divisor(s).
     """
-    return [divisor for divisor in range(1, n+1) if n % divisor == 0]
+    return [divisor for divisor in range(1, n + 1) if n % divisor == 0]
 
 
 def prime(n: int):
@@ -29,7 +29,9 @@ def prime(n: int):
 
 if __name__ == "__main__":
     n = int(input("Choose a number to find all divisors: "))
-    print(divisors(n),)
+    print(
+        divisors(n),
+    )
 
     if prime(n):
         prime_ = ""

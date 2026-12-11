@@ -6,14 +6,13 @@ import logging
 
 LOG_FORMAT_STRING = "%(levelname)s %(asctime)s - %(message)s"
 
-logging.basicConfig(filename='log.log',
-                    level=logging.DEBUG,
-                    format=LOG_FORMAT_STRING,
-                    filemode='a')
+logging.basicConfig(
+    filename="log.log", level=logging.DEBUG, format=LOG_FORMAT_STRING, filemode="a"
+)
 
 logger = logging.getLogger(name=None)
 
-msg = 'This is a {} message.'
+msg = "This is a {} message."
 
 logger.debug(msg.format(logger.debug.__name__))
 logger.info(msg.format(logger.info.__name__))

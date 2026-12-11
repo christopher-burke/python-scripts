@@ -2,7 +2,6 @@
 
 """Calculate the words per minute of text."""
 
-
 import re
 from math import ceil
 

@@ -6,7 +6,7 @@ Demo of the uplink package (https://uplink.readthedocs.io).
 `pip install -U uplink`
 """
 
-from uplink import Consumer, get, Path, Query
+from uplink import Consumer, Path, Query, get
 
 
 class GitHub(Consumer):
@@ -23,7 +23,7 @@ class GitHub(Consumer):
         pass
 
     @get("users/{username}/repos")
-    def get_user_repos(self, username: Path, sort_by: Query('sort') = None):
+    def get_user_repos(self, username: Path, sort_by: Query("sort") = None):
         """Get public user repositories from GitHub API."""
         pass
 
@@ -33,28 +33,27 @@ def print_info(user, all_user_repos):
     print(f"# {user.json()['login']}\n")
 
     user_repos_json = all_user_repos.json()
-    forked_user_repos = [repo['name']
-                         for repo in user_repos_json
-                         if repo['fork'] is True]
-    user_repos = [repo['name']
-                  for repo in user_repos_json
-                  if repo['fork'] is False]
+    forked_user_repos = [
+        repo["name"] for repo in user_repos_json if repo["fork"] is True
+    ]
+    user_repos = [repo["name"] for repo in user_repos_json if repo["fork"] is False]
 
-    print('## User Repos\n')
+    print("## User Repos\n")
     for repo in user_repos:
-        print(f'* {repo}')
-    print('\n')
-    print('## Forked Repos\n')
+        print(f"* {repo}")
+    print("\n")
+    print("## Forked Repos\n")
     for repo in forked_user_repos:
-        print(f'* {repo}')
+        print(f"* {repo}")
 
 
 def main():
     """Working with uplink to get GitHub info."""
     github = GitHub(base_url="https://api.github.com/")
-    user = github.get_user(username='christopher-burke')
+    user = github.get_user(username="christopher-burke")
     all_user_repos = github.get_user_repos(
-        username='christopher-burke', sort_by='created')
+        username="christopher-burke", sort_by="created"
+    )
     print_info(user, all_user_repos)
 
 

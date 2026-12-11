@@ -6,10 +6,10 @@ Example using Python Generator to crawl an API and
 display results to the terminal.
 """
 
-
-import requests
 import json
 import logging
+
+import requests
 
 logging.basicConfig(level=logging.DEBUG)
 logging.disable(logging.CRITICAL)
@@ -23,17 +23,16 @@ def crawl(link):
     """
     response = requests.get(link)
     results = json.loads(response.content)
-    logging.info('results: %s', results)
-    for character in results['results']:
-        if 'https://swapi.co/api/films/6/' in character['films']:
-            yield character['name']
-    if 'next' in results and results['next'] is not None:
-        next_page = crawl(results['next'])
-        for page in next_page:
-            yield page
+    logging.info("results: %s", results)
+    for character in results["results"]:
+        if "https://swapi.co/api/films/6/" in character["films"]:
+            yield character["name"]
+    if "next" in results and results["next"] is not None:
+        next_page = crawl(results["next"])
+        yield from next_page
 
 
 if __name__ == "__main__":
-    revenge_of_the_sith = crawl('https://swapi.co/api/people/')
+    revenge_of_the_sith = crawl("https://swapi.co/api/people/")
     for x in revenge_of_the_sith:
         print(x)

@@ -6,11 +6,16 @@ Simple coin flip example.
 """
 
 import sys
-from random import getrandbits
 from collections import defaultdict
+from random import getrandbits
 
 
-def create_coin(coin: tuple = ('HEADS', 'TAILS',)):
+def create_coin(
+    coin: tuple = (
+        "HEADS",
+        "TAILS",
+    ),
+):
     """Define a your coin.
 
     coin - tuple with 2 values. Default (heads, tails,)
@@ -33,10 +38,12 @@ def main(times):
         for _ in range(times):
             result = coin[flip()]
             RESULTS[result] += 1
-        return f'{coin[True]}: {RESULTS[coin[True]]}, ' \
-               f'{coin[False]}: {RESULTS[coin[False]]}'
+        return (
+            f"{coin[True]}: {RESULTS[coin[True]]}, "
+            f"{coin[False]}: {RESULTS[coin[False]]}"
+        )
     else:
-        return f'{coin[flip()]}'
+        return f"{coin[flip()]}"
 
 
 if __name__ == "__main__":

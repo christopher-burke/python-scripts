@@ -5,31 +5,34 @@
 Creates a Markdown file of Articles.
 """
 
-from itertools import chain
-from dataclasses import dataclass
 import asyncio
+from dataclasses import dataclass
+from itertools import chain
+
 import requests
 from bs4 import BeautifulSoup
 
-
-urls = ('https://news.ycombinator.com/rss',
-        'https://planetpython.org/rss20.xml',
-        'https://kk.org/cooltools/feed/',
-        'https://pypi.org/rss/packages.xml',
-        )
+urls = (
+    "https://news.ycombinator.com/rss",
+    "https://planetpython.org/rss20.xml",
+    "https://kk.org/cooltools/feed/",
+    "https://pypi.org/rss/packages.xml",
+)
 
 
 def helper(item):
     link = str(item.link).strip()
-    if link == '<link/>':
+    if link == "<link/>":
         link = item.link.next_sibling
     else:
         link = item.link
-    return {'title': item.title,
-            'link': link.strip(),
-            'pubdate': item.pubdate,
-            'description': item.description,
-            'source': item.title(), }
+    return {
+        "title": item.title,
+        "link": link.strip(),
+        "pubdate": item.pubdate,
+        "description": item.description,
+        "source": item.title(),
+    }
 
 
 @dataclass
@@ -58,15 +61,15 @@ class Parser:
     def __init__(self, content):
         """Parser class init."""
         self.content = content
-        self.soup = BeautifulSoup(content, 'html.parser')
+        self.soup = BeautifulSoup(content, "html.parser")
 
     def __repr__(self):
         """Return the parser reper."""
-        return f'Parser({self.content})'
+        return f"Parser({self.content})"
 
     def items(self):
         """Get the Items."""
-        return self.soup.select('item')
+        return self.soup.select("item")
 
     def available_tags(self):
         """Return a set of tags in html."""
@@ -74,7 +77,7 @@ class Parser:
 
     def title(self):
         """Get the HTML title."""
-        return soup.title
+        return self.soup.title
 
 
 async def fetch(url):
@@ -89,9 +92,7 @@ async def handler(urls):
     futures = []
     loop = asyncio.get_event_loop()
     for url in urls:
-        futures.append(
-            loop.run_in_executor(None, requests.get, url)
-        )
+        futures.append(loop.run_in_executor(None, requests.get, url))
 
     await asyncio.wait(futures)
 
@@ -101,11 +102,12 @@ async def handler(urls):
 if __name__ == "__main__":
     loop = asyncio.get_event_loop()
     result = loop.run_until_complete(asyncio.gather(handler(urls)))
-    articles = [Article(**helper(art))
-                for item in chain(*result)
-                for art in item.items()
-                ]
+    articles = [
+        Article(**helper(art)) for item in chain(*result) for art in item.items()
+    ]
 
-    with open('articles.md', 'w') as f:
+    with open("articles.md", "w") as f:
         for article in sorted(articles):
-            f.write(f'* [{article.title}]({article.link}) - {article.source} -{article.pubdate} \n')
+            f.write(
+                f"* [{article.title}]({article.link}) - {article.source} -{article.pubdate} \n"
+            )

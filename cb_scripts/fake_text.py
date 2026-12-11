@@ -9,8 +9,9 @@ Faker
 pip install Faker
 """
 
-from faker import Faker
 from functools import partial
+
+from faker import Faker
 
 
 def fake_text(length: int) -> str:
@@ -25,7 +26,7 @@ one_thousand = partial(fake_text, length=1000)
 
 def main():
     print(five_hundred())
-    print('-'*10)
+    print("-" * 10)
     print(one_thousand())
 
 

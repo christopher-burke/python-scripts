@@ -20,7 +20,7 @@ def two_sums_brute_force(nums: list, target: int, *args, **kwargs):
     for i in nums:
         for j in nums[1:]:
             if i + j == target:
-                return f'[{nums.index(i)}, {nums.index(j)}]'
+                return f"[{nums.index(i)}, {nums.index(j)}]"
 
 
 def two_sums(nums: list, target: int, *args, **kwargs):
@@ -28,14 +28,14 @@ def two_sums(nums: list, target: int, *args, **kwargs):
 
     This uses python dictionaries.
     """
-    map_ = dict(zip(nums, range(len(nums))))
+    map_ = dict(zip(nums, range(len(nums)), strict=True))
 
     for key, value in map_.items():
         complement = target - key
         if complement in map_.keys():
-            return f'[{value}, {map_[complement]}]'
+            return f"[{value}, {map_[complement]}]"
 
-    return f'No two sum solution'
+    return "No two sum solution"
 
 
 if __name__ == "__main__":

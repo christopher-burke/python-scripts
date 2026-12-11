@@ -9,7 +9,10 @@ def swap(value1, value2):
 
     return tuple (value2, value1)
     """
-    return (value2, value1,)
+    return (
+        value2,
+        value1,
+    )
 
 
 def bubble_sort(array):
@@ -21,8 +24,8 @@ def bubble_sort(array):
         for element in enumerate(array):
             i = element[0]
             try:
-                if array[i] > array[i+1]:
-                    array[i], array[i+1] = swap(array[i], array[i+1])
+                if array[i] > array[i + 1]:
+                    array[i], array[i + 1] = swap(array[i], array[i + 1])
             except IndexError:
                 pass  # Reached the end of the Array
     return array

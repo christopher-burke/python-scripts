@@ -2,22 +2,23 @@
 
 """Generate the README.md file a repo."""
 
-from pathlib import Path, PosixPath
 import ast
-from jinja2 import Environment, FileSystemLoader
-from subprocess import Popen, PIPE
-from shlex import quote
 from functools import partial
+from pathlib import Path, PosixPath
+from shlex import quote
+from subprocess import PIPE, Popen
+
+from jinja2 import Environment, FileSystemLoader
 
 
 def load_template():
-    file_loader = FileSystemLoader('cb_scripts/data/templates')
+    file_loader = FileSystemLoader("cb_scripts/data/templates")
     env = Environment(loader=file_loader)
-    template = env.get_template('readme_template.md')
+    template = env.get_template("readme_template.md")
     return template
 
 
-def git_ls_tree(branch: str = 'main'):
+def git_ls_tree(branch: str = "main"):
     """Return the git ls-tree command."""
     branch = quote(branch)
     return f"git ls-tree -r {branch} --name-only"
@@ -25,17 +26,15 @@ def git_ls_tree(branch: str = 'main'):
 
 def tracked_files():
     git_cmd = git_ls_tree()
-    files = Popen(git_cmd,
-                  shell=True,
-                  stdout=PIPE).stdout.read()
-    files = files.decode().split('\n')
+    files = Popen(git_cmd, shell=True, stdout=PIPE).stdout.read()
+    files = files.decode().split("\n")
     return files
 
 
 def get_value(value):
     """Get the first line of docstring, if None default return."""
     if value:
-        return value.split('\n')[0]
+        return value.split("\n")[0]
     else:
         return None
 
@@ -49,11 +48,11 @@ def process(path, name):
     module = ast.parse(file_contents)
     docstring = ast.get_docstring(module)
     docstring_line = get_value(docstring)
-    d['name'] = name
+    d["name"] = name
     if docstring_line:
-        d['docstring'] = docstring_line
+        d["docstring"] = docstring_line
     else:
-        d['docstring'] = 'No docstring provided.'
+        d["docstring"] = "No docstring provided."
     return d
 
 
@@ -61,7 +60,7 @@ def search_dir(d: PosixPath, basepath, files, extension):
     """Search directories recursively for repo files."""
     scripts = []
     for path in d.iterdir():
-        string_path = str(path).replace(basepath, '')[1:]
+        string_path = str(path).replace(basepath, "")[1:]
         if path.is_dir():
             recu_scripts = search_dir(path, basepath, files, extension)
             if recu_scripts:
@@ -74,7 +73,7 @@ def search_dir(d: PosixPath, basepath, files, extension):
 def write_readme(scripts):
     """Write readme.md file."""
     template = load_template()
-    with open('README.md', 'w') as f:
+    with open("README.md", "w") as f:
         f.write(template.render(scripts=scripts))
 
 
@@ -84,12 +83,12 @@ def main():
     path = str(p)
 
     files = tracked_files()
-    scripts = search_dir(p, path, files, '.py')
-    scripts = [i for i in scripts if 'tests/' not in i[:7]]
+    scripts = search_dir(p, path, files, ".py")
+    scripts = [i for i in scripts if "tests/" not in i[:7]]
     scripts = list(map(partial(process, p), scripts))
 
     for script in scripts:
-        script['display'] = script['name'].replace('_', '\_')
+        script["display"] = script["name"].replace("_", r"\_")
     write_readme(scripts)
 
 

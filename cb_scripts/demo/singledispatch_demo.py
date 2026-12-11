@@ -2,9 +2,9 @@
 
 """Sample of functools.singledispatch."""
 
-from functools import singledispatch
-from collections import abc
 import numbers
+from collections import abc
+from functools import singledispatch
 
 
 @singledispatch  # <1>
@@ -13,23 +13,23 @@ def check(obj):
 
     When an object is not recoginzed, raise the NotImplementedError.
     """
-    raise NotImplementedError('Unsupported type')
+    raise NotImplementedError("Unsupported type")
 
 
 @check.register(str)
 def _(text):
     """Single dispatch for Strings."""
-    return f'{type(text)}. String single dispatch.'
+    return f"{type(text)}. String single dispatch."
 
 
 @check.register(numbers.Integral)
 def _(n):
     """Single dispatch for Integrals."""
-    return f'{type(n)} numbers. Integral single dispatch.'
+    return f"{type(n)} numbers. Integral single dispatch."
 
 
 @check.register(tuple)
 @check.register(abc.MutableSequence)
 def _(seq):
     """Single dispatch for sequences."""
-    return f'{type(seq)}.  Sequence type.'
+    return f"{type(seq)}.  Sequence type."

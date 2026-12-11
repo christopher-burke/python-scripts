@@ -2,10 +2,11 @@
 
 """Collection of Utilities."""
 
-from shlex import quote
-from subprocess import Popen, PIPE
-from datetime import datetime
 import logging
+from datetime import datetime
+from shlex import quote
+from subprocess import PIPE, Popen
+
 logging.basicConfig(level=logging.ERROR)
 
 
@@ -35,8 +36,11 @@ def shell(*args):
 def python_gitignore():
     """Create the latest gitignore file for Python from github."""
     import requests
-    URL = 'https://raw.githubusercontent.com/github' + \
-        '/gitignore/master/Python.gitignore'
+
+    URL = (
+        "https://raw.githubusercontent.com/github"
+        + "/gitignore/master/Python.gitignore"
+    )
     r = requests.get(URL)
-    with open('Python.gitignore', 'wb') as f:
+    with open("Python.gitignore", "wb") as f:
         f.write(r.content)

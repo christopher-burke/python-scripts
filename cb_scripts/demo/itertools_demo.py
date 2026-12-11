@@ -2,7 +2,7 @@
 
 """Itertools demo."""
 
-from itertools import permutations, combinations, product, repeat
+from itertools import combinations, permutations, product, repeat
 
 
 def p(iterable, length=2):
@@ -26,7 +26,14 @@ def r(item, times=2):
 
 
 if __name__ == "__main__":
-    t = (1, 2, 3, 4, 5, 6,)
+    t = (
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+    )
     print(t)
     print(list(p(t, 2)))
     print(list(c(t, 2)))

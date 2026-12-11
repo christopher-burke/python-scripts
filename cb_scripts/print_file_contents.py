@@ -19,7 +19,7 @@ class FileManager:
 
     def __enter__(self):
         """Context Manager enter method.s"""
-        self.file = open(self.name, 'r')
+        self.file = open(self.name)
         return self.file
 
     def __exit__(self, *args):
@@ -30,7 +30,7 @@ class FileManager:
 
 def print_lines(file_name):
     """Print Lines to Terminal."""
-    with FileManager(f'{file_name}') as fin:
+    with FileManager(f"{file_name}") as fin:
         for line in fin:
             print(line)
 
@@ -44,7 +44,7 @@ if __name__ == "__main__":
     try:
         file_name = sys.argv[1]
     except IndexError:
-        print('No file name provided.')
+        print("No file name provided.")
         sys.exit(1)
     main(file_name=file_name)
     sys.exit(0)

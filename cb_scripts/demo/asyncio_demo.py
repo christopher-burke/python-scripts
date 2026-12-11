@@ -3,19 +3,20 @@
 """Demo on asyncio."""
 
 import asyncio
-import requests
-from bs4 import BeautifulSoup
 from datetime import datetime as dt
 
-urls = ('https://news.ycombinator.com/rss',
-        'https://planetpython.org/rss20.xml',
+import requests
+from bs4 import BeautifulSoup
 
-        )
+urls = (
+    "https://news.ycombinator.com/rss",
+    "https://planetpython.org/rss20.xml",
+)
 
 
 def title(content):
     """Get the HTML title."""
-    soup = BeautifulSoup(content, 'html.parser')
+    soup = BeautifulSoup(content, "html.parser")
     return soup.title
 
 
@@ -32,8 +33,8 @@ async def handler(urls):
         tasks.append(asyncio.ensure_future(fetch(url=url)))
 
     print(dt.now().today())
-    print('Getting the RSS feeds.')
-    print('Printing the titles.')
+    print("Getting the RSS feeds.")
+    print("Printing the titles.")
     await asyncio.wait(tasks)
 
     for task in tasks:

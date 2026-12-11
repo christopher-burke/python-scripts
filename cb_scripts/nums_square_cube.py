@@ -8,13 +8,12 @@ the Cube x**3 for all numbers.
 Example of generator and functools.partial.
 """
 
-
 from functools import partial
 
 
 def power(base, exponent):
     """Raise a base to the exponent."""
-    return base ** exponent
+    return base**exponent
 
 
 square = partial(power, exponent=2)
@@ -23,7 +22,7 @@ cube = partial(power, exponent=3)
 
 def main(start, end):
     """Square and cube all numbers in range of start to end."""
-    for i in range(start, end+1):
+    for i in range(start, end + 1):
         yield i, square(i), cube(i)
 
 

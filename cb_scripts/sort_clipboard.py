@@ -13,7 +13,7 @@ from pyperclip import copy, paste
 
 def main():
     """Sort clipboard."""
-    clipboard = paste().split('\n')
+    clipboard = paste().split("\n")
     clipboard.sort()
     copy("\n".join(clipboard))
 

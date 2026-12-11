@@ -3,25 +3,27 @@
 
 """Find all links from url."""
 
-import requests
 import re
+
+import requests
 from dev_utils import shell
 
-
-URL_REGEX = r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+'
+URL_REGEX = (
+    r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
+)
 
 
 def get_url():
     """Get the URL from the clipboard or raw input."""
     url = None
-    output = shell('pbpaste').decode("utf-8")
+    output = shell("pbpaste").decode("utf-8")
     try:
         url = re.findall(URL_REGEX, output, re.I)
-    except TypeError as e:
+    except TypeError:
         print("error caught")
     if url:
         return url[0]
-    return input('What is the URL?: ')
+    return input("What is the URL?: ")
 
 
 def main():
@@ -31,7 +33,7 @@ def main():
     html = page.text
     links = re.findall(URL_REGEX, html, re.I)
     for link in set(links):
-        print(link.replace('\'', ''))
+        print(link.replace("'", ""))
 
 
 if __name__ == "__main__":

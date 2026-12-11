@@ -7,7 +7,7 @@ import requests
 
 def get_tinyurl(url):
     """Create and return the tinyURL."""
-    tiny_url_api = f'http://tinyurl.com/api-create.php?url={url}'
+    tiny_url_api = f"http://tinyurl.com/api-create.php?url={url}"
     response = requests.get(tiny_url_api)
     return response.text
 
@@ -19,4 +19,4 @@ def main(url):
 
 if __name__ == "__main__":
     # Test using url='http://www.github.com'
-    print(main(url='http://www.github.com'))
+    print(main(url="http://www.github.com"))

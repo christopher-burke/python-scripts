@@ -12,15 +12,16 @@ class Car:
         self.mileage = mileage
 
     def __repr__(self):
-        return f'{self.__class__.__name__}' \
-            f'(color=\'{self.color}\', mileage={self.mileage})'
+        return (
+            f"{self.__class__.__name__}(color='{self.color}', mileage={self.mileage})"
+        )
 
     def __str__(self):
-        return f'A car {self.color} car'
+        return f"A car {self.color} car"
 
 
 if __name__ == "__main__":
-    my_car = Car('blue', 3451)
+    my_car = Car("blue", 3451)
 
     # __str__ called:
     print(my_car)

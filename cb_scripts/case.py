@@ -18,19 +18,18 @@ def snake_case(input_str: str, camel_case=False) -> str:
     """
     if camel_case:
         regex = r"([A-Z])"
-        substitution = r'_\1'
+        substitution = r"_\1"
     else:
         regex = r"([\s])"
-        substitution = r'_'
+        substitution = r"_"
 
-    snake_case_str = input_str[0].lower() +\
-        re.sub(regex,
-               substitution,
-               input_str[1:]).lower()
+    snake_case_str = (
+        input_str[0].lower() + re.sub(regex, substitution, input_str[1:]).lower()
+    )
 
-    return f'{snake_case_str}'
+    return f"{snake_case_str}"
 
 
 if __name__ == "__main__":
-    print(snake_case('ThisIsCamelCased', camel_case=True))
-    print(snake_case('This includes spaces'))
+    print(snake_case("ThisIsCamelCased", camel_case=True))
+    print(snake_case("This includes spaces"))

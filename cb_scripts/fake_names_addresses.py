@@ -8,15 +8,19 @@ Requires Faker:
 `pip install Faker`
 """
 
-from faker import Factory
 from itertools import islice
+
+from faker import Factory
 
 
 def name():
     """Fake name generator."""
-    fake = Factory().create('en_US')
+    fake = Factory().create("en_US")
     while True:
-        yield (fake.name(), fake.address(),)
+        yield (
+            fake.name(),
+            fake.address(),
+        )
 
 
 def main():

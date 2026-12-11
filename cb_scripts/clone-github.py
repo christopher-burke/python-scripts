@@ -6,11 +6,11 @@ Inspired by https://github.com/realpython/python-scripts/blob/master/scripts/34_
 """
 
 import sys
-from pathlib import Path
+
 import requests  # pip install requests
 from git import Repo  # pip install GitPython
 
-URL = 'https://api.github.com/{0}/{1}/repos?per_page=100&page={2}'
+URL = "https://api.github.com/{0}/{1}/repos?per_page=100&page={2}"
 PER_PAGE = 100
 
 
@@ -23,7 +23,7 @@ def git_repos(group: str = "users", user: str = None):
         if r.status_code == 200:
             data = r.json()
             for repo in data:
-                yield repo['clone_url']
+                yield repo["clone_url"]
             if len(data) >= PER_PAGE:
                 page += 1
             else:
@@ -36,7 +36,7 @@ def git_repos(group: str = "users", user: str = None):
 
 def clone(clone_url: str, repo_dir: str):
     """Clone repo."""
-    repo_name = clone_url.rpartition('/')[-1]
+    repo_name = clone_url.rpartition("/")[-1]
     print(f"Cloning '{repo_name}' to '{repo_dir}/{repo_name}'...", end="")
     Repo.clone_from(clone_url, f"{repo_dir}/{repo_name}")
     print("DONE")
@@ -53,4 +53,5 @@ if __name__ == "__main__":
         main(group=sys.argv[1], user=sys.argv[2], repo_dir=sys.argv[3])
     else:
         print(
-            f'python {__file__} ["USERS","ORG"] [Github Username or Org Name] [local dir Location]')
+            f'python {__file__} ["USERS","ORG"] [Github Username or Org Name] [local dir Location]'
+        )

@@ -2,11 +2,12 @@
 
 """Get the latest version number of Python."""
 
-import requests
-import re
-from bs4 import BeautifulSoup
 import asyncio
+import re
 from functools import partial
+
+import requests
+from bs4 import BeautifulSoup
 
 
 async def fetch(url):
@@ -50,16 +51,15 @@ async def handler(url, pattern, div_select):
 def main(url, pattern, div_select):
     """Print the version number."""
     loop = asyncio.get_event_loop()
-    c = loop.run_until_complete(asyncio.gather(
-        handler(url=url,
-                pattern=pattern,
-                div_select=div_select)))
+    c = loop.run_until_complete(
+        asyncio.gather(handler(url=url, pattern=pattern, div_select=div_select))
+    )
 
     print(*c)
 
 
 if __name__ == "__main__":
-    url = 'https://python.org'
-    pattern = r'(?<=Latest: )<a[\w\W\s\S]+(?<=Python )([\d\.]+)(?=</a></p>)'
-    div_select = 'div.download-widget'
+    url = "https://python.org"
+    pattern = r"(?<=Latest: )<a[\w\W\s\S]+(?<=Python )([\d\.]+)(?=</a></p>)"
+    div_select = "div.download-widget"
     main(url=url, pattern=pattern, div_select=div_select)

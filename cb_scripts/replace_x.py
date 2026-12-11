@@ -12,20 +12,29 @@ all characteters with X's.
 """
 
 import re
-import sys
 import string
+import sys
 
 punctuations = string.punctuation
-punctuations = r"[{}]".format(punctuations)
+punctuations = rf"[{punctuations}]"
 
-PATTERNS_REPLACEMENTS = ((r'\w', 'X',), (punctuations, '',),)
+PATTERNS_REPLACEMENTS = (
+    (
+        r"\w",
+        "X",
+    ),
+    (
+        punctuations,
+        "",
+    ),
+)
 
 
 def read_text():
     """Read file, if no file provided, use a sample."""
     try:
         file_ = sys.argv[1]
-        with open(file_, 'r') as f:
+        with open(file_) as f:
             text = f.read()
     except IndexError:
         text = """lambda x: x+1"""

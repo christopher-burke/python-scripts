@@ -5,8 +5,8 @@
 
 import random
 import sys
-from math import sqrt
 from functools import reduce
+from math import sqrt
 
 
 def factors(n):
@@ -14,7 +14,7 @@ def factors(n):
 
     https://stackoverflow.com/questions/6800193/what-is-the-most-efficient-way-of-finding-all-the-factors-of-a-number-in-python
     """
-    n_factors = ([i, n//i] for i in range(1, int(sqrt(n) + 1)) if n % i == 0)
+    n_factors = ([i, n // i] for i in range(1, int(sqrt(n) + 1)) if n % i == 0)
     return set(reduce(list.__add__, n_factors))
 
 
@@ -42,12 +42,12 @@ if __name__ == "__main__":
     try:
         n = sys.argv[1]
     except IndexError:
-        n = input('Enter an integer > 1: ')
+        n = input("Enter an integer > 1: ")
 
     try:
         n = int(n)
     except ValueError:
         n = random.randint(2, 2**56)
-        print(f'{n} is being used.')
+        print(f"{n} is being used.")
 
-    print(f'The next prime number greater than {n} is {next_prime(n)}.')
+    print(f"The next prime number greater than {n} is {next_prime(n)}.")

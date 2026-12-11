@@ -4,16 +4,23 @@
 
 import os
 from base64 import b64decode, b64encode
-from string import ascii_letters, punctuation, digits
 from hashlib import sha512
+from string import ascii_letters, digits, punctuation
 
-
-chars = tuple(ch for ch in (*ascii_letters, *punctuation, *digits, ' ',))
+chars = tuple(
+    ch
+    for ch in (
+        *ascii_letters,
+        *punctuation,
+        *digits,
+        " ",
+    )
+)
 
 
 def hash_() -> str:
     """Create has from environment var RECKON_KEY."""
-    KEY = os.getenv('RECKON_KEY', default='SECRET_KEY')
+    KEY = os.getenv("RECKON_KEY", default="SECRET_KEY")
     return sha512(KEY.encode()).hexdigest()
 
 
@@ -23,7 +30,7 @@ def mapping(hash_string: str) -> dict:
     for c in hash_string:
         char_int = int(c, 16)
         pos = len(cipher) * (char_int / 15)
-        cipher.insert(0, cipher.pop(int(pos)-1))
+        cipher.insert(0, cipher.pop(int(pos) - 1))
         cipher = cipher[::-1]
 
     mapping_ = dict()
@@ -43,13 +50,13 @@ def convert_string(string: str, type: str) -> str:
     hash_string = hash_()
     map_ = mapping(hash_string)
 
-    if type.lower() == 'e':
+    if type.lower() == "e":
         output = encrypt(string, map_)
-    elif type.lower() == 'd':
+    elif type.lower() == "d":
         map_ = {v: k for k, v in map_.items()}
         output = decrypt(string, map_)
     else:
-        output = ''
+        output = ""
     return output
 
 
@@ -59,10 +66,10 @@ def encrypt(string: str, map_: dict) -> str:
     :return: Encrypted string
     """
     encrypted = []
-    for index, char_ in enumerate(string):
+    for _index, char_ in enumerate(string):
         encrypted.append(map_[char_])
 
-    return ''.join(encrypted)
+    return "".join(encrypted)
 
 
 def decrypt(string: str, map_: dict) -> str:
@@ -71,22 +78,22 @@ def decrypt(string: str, map_: dict) -> str:
     :return: Decrypted string
     """
     decrypted = []
-    for index, char_ in enumerate(string):
+    for _index, char_ in enumerate(string):
         decrypted.append(map_[char_])
 
-    return ''.join(decrypted)
+    return "".join(decrypted)
 
 
 def main():
     """Sample encryption decryption."""
-    in_str = 'This is only a test.'
+    in_str = "This is only a test."
     in_str = b64encode(in_str.encode()).decode()
-    in_str = convert_string(in_str, 'e')
-    print(f'>> [{in_str}] <<')
+    in_str = convert_string(in_str, "e")
+    print(f">> [{in_str}] <<")
     out_str = r"Cm^WL6,WL6,:NdkJFm1yKmC\KH+ "
-    out_str = convert_string(out_str, 'd')
+    out_str = convert_string(out_str, "d")
     out_str = b64decode(out_str).decode()
-    print(f'>> [{out_str}] <<')
+    print(f">> [{out_str}] <<")
 
 
 if __name__ == "__main__":

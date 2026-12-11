@@ -10,9 +10,9 @@ import os
 
 def main():
     """Create file with environment variables."""
-    with open('envvars', 'w') as f:
+    with open("envvars", "w") as f:
         for key, value in os.environ.items():
-            f.write(f'{key}={value}\n')
+            f.write(f"{key}={value}\n")
 
 
 if __name__ == "__main__":

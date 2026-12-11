@@ -9,13 +9,19 @@ def main():
     # Python
     # Commands for virtualenvs:
     # Update Python in Virtual Envs need to automate this part.
-    print(r"""find ~/.virtualenvs ! -path ~/.virtualenvs -maxdepth 1 -type d | xargs -I % sh -c 'find % -type l -delete;virtualenv %'""")
+    print(
+        r"""find ~/.virtualenvs ! -path ~/.virtualenvs -maxdepth 1 -type d | xargs -I % sh -c 'find % -type l -delete;virtualenv %'"""
+    )
 
     # Update packages for each virtualenv.
-    print(r"""ls -d ~/.virtualenvs/*/ | xargs -I % sh -c 'source %/bin/activate;pip3 freeze --local | grep -v ‘^\-e’ | cut -d = -f 1 | xargs pip3 install -U;deactivate'""")
+    print(
+        r"""ls -d ~/.virtualenvs/*/ | xargs -I % sh -c 'source %/bin/activate;pip3 freeze --local | grep -v ‘^\-e’ | cut -d = -f 1 | xargs pip3 install -U;deactivate'"""
+    )
 
     # create requirements.txt for each virtualenv.
-    print(r"""ls -d ~/.virtualenvs/*/ | xargs -I % sh -c 'source %/bin/activate;pip3 freeze --local > %requirements.txt; deactivate'""")
+    print(
+        r"""ls -d ~/.virtualenvs/*/ | xargs -I % sh -c 'source %/bin/activate;pip3 freeze --local > %requirements.txt; deactivate'"""
+    )
 
     # Ubuntu
     # Blank screen on Ubunutu.

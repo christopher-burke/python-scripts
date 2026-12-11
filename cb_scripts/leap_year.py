@@ -4,6 +4,7 @@
 
 Given a year, determine if the it's a leap year.
 """
+
 import sys
 from datetime import date
 

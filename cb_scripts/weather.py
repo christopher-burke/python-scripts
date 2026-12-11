@@ -9,15 +9,15 @@ from bs4 import BeautifulSoup as soup
 # XML weather observations feed.
 
 
-def main(feed: str="http://w1.weather.gov/xml/current_obs/") -> str:
+def main(feed: str = "http://w1.weather.gov/xml/current_obs/") -> str:
     """Weather feed from weather.gov."""
     r = requests.get(feed)
     root = soup(r.text)
-    station = root.findAll('station_id')[0].text
-    temp = root.findAll('temperature_string')[0].text
-    weather = root.findAll('weather')[0].text
+    station = root.findAll("station_id")[0].text
+    temp = root.findAll("temperature_string")[0].text
+    weather = root.findAll("weather")[0].text
 
-    return "{} {} {}".format(station, temp, weather)
+    return f"{station} {temp} {weather}"
 
 
 if __name__ == "__main__":

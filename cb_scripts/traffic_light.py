@@ -5,18 +5,18 @@
 Got the idea from Python Bites (https://pybit.es/).
 """
 
-from time import sleep
 from itertools import cycle
+from time import sleep
 
-RED, YELLOW, GREEN = 'RED', 'YELLOW', 'GREEN'
+RED, YELLOW, GREEN = "RED", "YELLOW", "GREEN"
 LIGHT = cycle((RED, YELLOW, GREEN))
 
 
 def traffic_light(delay):
     """Simulate a traffic light."""
     for color in LIGHT:
-        print(color, end='\r')
-        if color == 'YELLOW':
+        print(color, end="\r")
+        if color == "YELLOW":
             sleep(delay // 3)
         else:
             sleep(delay)

@@ -7,8 +7,7 @@ Using the nc command on macOS, test if the internet is working.
 Google Public DNS = 8.8.8.8
 """
 
-
-from subprocess import call, DEVNULL
+from subprocess import DEVNULL, call
 
 
 def main(host: str, port: int) -> bool:
@@ -18,9 +17,14 @@ def main(host: str, port: int) -> bool:
     :param port: TCP port.
     :return: True or False.
     """
-    command = ('nc', host, str(port), '-zv',)
+    command = (
+        "nc",
+        host,
+        str(port),
+        "-zv",
+    )
     return call(command, stderr=DEVNULL, stdout=DEVNULL) == 0
 
 
 if __name__ == "__main__":
-    print(main(host='8.8.8.8', port=53))
+    print(main(host="8.8.8.8", port=53))

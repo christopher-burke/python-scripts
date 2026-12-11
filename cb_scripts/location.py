@@ -2,8 +2,10 @@
 
 """Location data based on External IP address."""
 
-import requests
 import json
+
+import requests
+
 from cb_scripts.external_ip import external_ip
 
 
@@ -15,7 +17,7 @@ def get_external_ip():
 
 def get_location_data(ip_address):
     """Return the location data of ip_address."""
-    location_data_url = f'http://ipinfo.io/{ip_address}/json'
+    location_data_url = f"http://ipinfo.io/{ip_address}/json"
     response = requests.get(location_data_url)
     data = response.json()
     return data

@@ -2,9 +2,8 @@
 
 """Useful Weekday wrappers."""
 
-
-from datetime import date
 from calendar import day_name
+from datetime import date
 
 
 def week_num() -> int:

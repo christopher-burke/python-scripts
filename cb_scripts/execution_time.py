@@ -8,7 +8,6 @@ Time the execution of code in python.
 Uses `time` module.
 """
 
-
 import time
 
 
@@ -32,4 +31,4 @@ class ExecutionTime:
 
     def __repr__(self):
         """Return Class __repr__ string."""
-        return f'{__class__.__name__}()'
+        return f"{__class__.__name__}()"

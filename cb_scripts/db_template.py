@@ -2,16 +2,16 @@
 
 """SQLite3 database creation."""
 
-import sys
 import sqlite3
+import sys
 from contextlib import contextmanager
 
 
 @contextmanager
-def create_db(name='db'):
+def create_db(name="db"):
     """Create database and yield cursor using contextmanager."""
     try:
-        conn = sqlite3.connect(f'{name}.db')
+        conn = sqlite3.connect(f"{name}.db")
         cursor = conn.cursor()
         yield cursor
 

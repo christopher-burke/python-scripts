@@ -6,15 +6,16 @@ Find out what time of a given location.
 """
 
 import os
-import pytz
-from datetime import datetime
-from timezonefinder import TimezoneFinder
-from pygeocoder import Geocoder
 from collections import namedtuple
+from datetime import datetime
 
-TimeZoneResult = namedtuple('TimeZoneResult', ['location', 'time'])
+import pytz
+from pygeocoder import Geocoder
+from timezonefinder import TimezoneFinder
 
-API_KEY = os.getenv('API_KEY')
+TimeZoneResult = namedtuple("TimeZoneResult", ["location", "time"])
+
+API_KEY = os.getenv("API_KEY")
 
 
 def main():
@@ -22,10 +23,10 @@ def main():
 
     :return: A namedtuple, TimeZoneResult with location and time.
     """
-    location = str(input('Location : '))
+    location = str(input("Location : "))
     geocode_result = Geocoder(API_KEY).geocode(location)
-    coordinates = geocode_result.data[0]['geometry']['location']
-    location = geocode_result.data[0]['formatted_address']
+    coordinates = geocode_result.data[0]["geometry"]["location"]
+    location = geocode_result.data[0]["formatted_address"]
     timezone = TimezoneFinder().timezone_at(**coordinates)
     time = datetime.now(pytz.timezone(timezone))
     return TimeZoneResult(location=location, time=time)

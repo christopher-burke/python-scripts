@@ -10,8 +10,8 @@ from datetime import datetime
 def main():
     while True:
         now = datetime.now().strftime("%I:%M %p")
-        if now == '05:00 PM':
-            webbrowser.open('https://www.youtube.com/watch?v=oCnRV3SQkKk')
+        if now == "05:00 PM":
+            webbrowser.open("https://www.youtube.com/watch?v=oCnRV3SQkKk")
             sys.exit(0)
 
 

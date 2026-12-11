@@ -10,9 +10,9 @@ def matchup_start_dates(start, end, skip_dates):
     """Find the start date for each matchup."""
     yield start
     next_matchup = start + timedelta(days=7)
-    while (next_matchup < end):
+    while next_matchup < end:
         weekday_num = next_matchup.weekday()
-        if calendar.day_name[weekday_num] is not 'Monday':
+        if calendar.day_name[weekday_num] != "Monday":
             add_days = timedelta(7 - weekday_num)
             next_matchup = next_matchup + add_days
         if next_matchup in skip_dates:
@@ -24,7 +24,9 @@ def matchup_start_dates(start, end, skip_dates):
 if __name__ == "__main__":
     start = date(2018, 3, 29)  # start day of season.
     end = date(2018, 9, 30)  # last day of season.
-    skip_dates = [date(2018, 7, 23), ]  # All Start break is extened.
+    skip_dates = [
+        date(2018, 7, 23),
+    ]  # All Start break is extened.
     matchup_gen = matchup_start_dates(start, end, skip_dates)
 
     today = date.today()

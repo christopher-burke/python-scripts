@@ -6,7 +6,6 @@ pip install requests beautifulsoup4
 
 import re
 import sys
-from typing import Optional
 
 import requests
 from bs4 import BeautifulSoup
@@ -15,15 +14,16 @@ from bs4 import BeautifulSoup
 def parse(content):
     """Find the Download Widget class."""
     soup = BeautifulSoup(content, "html.parser")
-    ftp_links = [a.text for a in soup.select('a')]
-    regex = re.compile(r'(?<!.)(\d[\d.]+)')
+    ftp_links = [a.text for a in soup.select("a")]
+    regex = re.compile(r"(?<!.)(\d[\d.]+)")
     versions = filter(regex.search, ftp_links)
-    versions = [tuple(map(int, re.sub("/", "", version).split('.')))
-                for version in versions]
+    versions = [
+        tuple(map(int, re.sub("/", "", version).split("."))) for version in versions
+    ]
     return versions
 
 
-def latest(url: str) -> Optional[str]:
+def latest(url: str) -> str | None:
     """Find the latest python version number."""
     response = requests.get(url)
     if response.status_code == 200:
@@ -38,10 +38,10 @@ def main(url: str) -> None:
     if version:
         print(".".join(map(str, version)))
     else:
-        print('Error')
+        print("Error")
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    url = 'https://www.python.org/ftp/python/'
+    url = "https://www.python.org/ftp/python/"
     main(url=url)

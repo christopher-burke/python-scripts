@@ -3,7 +3,6 @@
 """"""
 
 from math import pi as π
-from typing import Union
 
 
 def checker(func):
@@ -12,49 +11,50 @@ def checker(func):
     Uses the CheckCircleInputs class to determine if the radius
     input is valid.
     """
+
     def wrapper(*args, **kwargs):
         CheckCircleInputs(*args, **kwargs)
         return func(*args, **kwargs)
+
     return wrapper
 
 
 @checker
-def circle_circumference(radius: Union[int, float]):
+def circle_circumference(radius: int | float):
     """Calculate the circumference of a circle."""
     return 2 * π * radius
 
 
 @checker
-def circle_area(radius: Union[int, float]):
+def circle_area(radius: int | float):
     """Calculate the area of a circle."""
     return π * (radius**2)
 
 
 class CheckCircleInputs:
-
     def __init__(self, *args, **kwargs):
         radius = None
         if args:
             radius = args[-1]
-        if 'radius' in kwargs:
-            radius = kwargs['radius']
+        if "radius" in kwargs:
+            radius = kwargs["radius"]
         self.type_check(radius)
         self.value_check(radius)
 
     def type_check(self, radius):
         if type(radius) not in [int, float]:
             raise TypeError(
-                f"Radius must be a number. Input was type(radius)={type(radius)}")
+                f"Radius must be a number. Input was type(radius)={type(radius)}"
+            )
 
     def value_check(self, radius):
         if radius < 0:
-            raise ValueError(
-                f"Radius cannot be negative. Input was radius={radius}.")
+            raise ValueError(f"Radius cannot be negative. Input was radius={radius}.")
 
 
 class Circle:
     @checker
-    def __init__(self, radius:  Union[int, float]):
+    def __init__(self, radius: int | float):
         self.radius = radius
 
     def circle_circumference(self):

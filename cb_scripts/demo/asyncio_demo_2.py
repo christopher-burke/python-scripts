@@ -3,10 +3,9 @@
 
 """Asyncio demo finding next prime numbers for a list."""
 
-
 import asyncio
-from math import sqrt
 from functools import reduce
+from math import sqrt
 
 
 def factors(n):
@@ -14,7 +13,7 @@ def factors(n):
 
     https://stackoverflow.com/questions/6800193/what-is-the-most-efficient-way-of-finding-all-the-factors-of-a-number-in-python
     """
-    n_factors = ([i, n//i] for i in range(1, int(sqrt(n) + 1)) if n % i == 0)
+    n_factors = ([i, n // i] for i in range(1, int(sqrt(n) + 1)) if n % i == 0)
     return set(reduce(list.__add__, n_factors))
 
 
@@ -44,7 +43,14 @@ async def main():
     next_prime_2 = loop.create_task(find_next_prime(222))
     next_prime_3 = loop.create_task(find_next_prime(45022222222))
     next_prime_4 = loop.create_task(find_next_prime(1000))
-    await asyncio.wait([next_prime_1, next_prime_2, next_prime_3, next_prime_4, ])
+    await asyncio.wait(
+        [
+            next_prime_1,
+            next_prime_2,
+            next_prime_3,
+            next_prime_4,
+        ]
+    )
     return next_prime_1, next_prime_2, next_prime_3, next_prime_4
 
 

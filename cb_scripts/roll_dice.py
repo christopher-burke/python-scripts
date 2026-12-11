@@ -24,11 +24,11 @@ def roll_dice(sides=6) -> int:
 
 def main():
     """Roll the die."""
-    print('Rolling a 10-sided die.')
+    print("Rolling a 10-sided die.")
     for _ in range(1, 11):
         print(roll_dice())
 
-    print('Rolling a 10-sided die.')
+    print("Rolling a 10-sided die.")
     for _ in range(1, 11):
         print(roll_dice(sides=10))
 

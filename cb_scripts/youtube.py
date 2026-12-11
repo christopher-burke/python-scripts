@@ -8,37 +8,38 @@ Using the YouTube URL:
 * Get the YouTube Shortened URL
 """
 
-import sys
 import re
+import sys
+
 import requests
 from bs4 import BeautifulSoup
 
 
 def video_id(url: str) -> str:
     """Return the YouTube Video Id from URL."""
-    REGEX = '(?:https:\/\/www.youtube.com\/watch\?v=|https:\/\/youtu.be\/)([^&\n\r]*)'
+    REGEX = "(?:https:\\/\\/www.youtube.com\\/watch\\?v=|https:\\/\\/youtu.be\\/)([^&\n\r]*)"
     youtube_id = re.match(REGEX, url, re.I | re.M)
     try:
-        return f'{youtube_id.group(1)}'
-    except AttributeError:
-        raise Exception('Not a valid YouTube url.')
+        return f"{youtube_id.group(1)}"
+    except AttributeError as err:
+        raise ValueError("Not a valid YouTube url.") from err
 
 
 def title(url: str) -> str:
     """Return the title of the YouTube video."""
     r = requests.get(url)
-    soup = BeautifulSoup(r.text, 'html.parser')
-    return soup.find('title').text
+    soup = BeautifulSoup(r.text, "html.parser")
+    return soup.find("title").text
 
 
 def shorten_url(youtube_id: str) -> str:
     """Return the shortened url for YouTube video."""
-    return f'https://youtu.be/{youtube_id}'
+    return f"https://youtu.be/{youtube_id}"
 
 
 def markdown_list(url: str, title: str) -> str:
     """Return the Markdown list syntax for YouTube video."""
-    return f'* [{title}]({url})'
+    return f"* [{title}]({url})"
 
 
 def main(url: str) -> str:
@@ -59,12 +60,13 @@ if __name__ == "__main__":
         url = sys.argv[1]
     except IndexError:
         from dev_utils import shell
-        url = shell('pbpaste').decode("utf-8")
+
+        url = shell("pbpaste").decode("utf-8")
         used_shell = True
 
     output = main(url)
 
     if used_shell:
-        url = shell(f'echo \'{output}\' | pbcopy').decode("utf-8")
+        url = shell(f"echo '{output}' | pbcopy").decode("utf-8")
 
     print(output)

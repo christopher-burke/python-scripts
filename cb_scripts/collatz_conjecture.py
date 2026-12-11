@@ -19,10 +19,10 @@ def handle_odd(n: int) -> int:
 
     returns int
     """
-    return ((n * 3) + 1)
+    return (n * 3) + 1
 
 
-def collatz_conjecture(n: int, step: int=0, verbose: bool=False) -> int:
+def collatz_conjecture(n: int, step: int = 0, verbose: bool = False) -> int:
     """Collatz Conjecture function.
 
     Start with a number n > 1.
@@ -45,13 +45,16 @@ def collatz_conjecture(n: int, step: int=0, verbose: bool=False) -> int:
         new_n = handle_odd(n)
 
     if verbose:
-        print(f'{n} => {new_n}')
+        print(f"{n} => {new_n}")
 
     return collatz_conjecture(new_n, step, verbose)
 
 
 if __name__ == "__main__":
-    if sys.argv[-1] in ('-v', '--verbose',):
+    if sys.argv[-1] in (
+        "-v",
+        "--verbose",
+    ):
         verbose = True
     else:
         verbose = False

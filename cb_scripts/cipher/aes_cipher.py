@@ -7,9 +7,10 @@
 # https://raw.githubusercontent.com/dlitz/pycrypto/master/lib/Crypto/Util/Padding.py
 
 import os
+
+from Crypto import Random
 from Crypto.Cipher import AES
 from padding import pad, unpad
-from Crypto import Random
 
 
 class AESCipher:
