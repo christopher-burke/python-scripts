@@ -3,9 +3,9 @@
 
 """Test for flatten module."""
 
-
 import unittest
-from flatten import flatten, flatten_as_list, flatten_as_tuple
+
+from cb_scripts.flatten import flatten, flatten_as_list, flatten_as_tuple
 
 
 class TestFlatten(unittest.TestCase):
@@ -22,8 +22,7 @@ class TestFlatten(unittest.TestCase):
 
     def test_flatten(self):
         """Test for flatten function."""
-        self.assertEqual(list(flatten(self.sample)),
-                         self.correct)
+        self.assertEqual(list(flatten(self.sample)), self.correct)
 
     def test_flatten_as_list(self):
         """Test for flatten_as_list function."""
@@ -34,5 +33,5 @@ class TestFlatten(unittest.TestCase):
         self.assertEqual(flatten_as_tuple(self.sample), tuple(self.correct))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

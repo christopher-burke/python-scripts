@@ -1,9 +1,9 @@
 import unittest
-from divisors import prime, divisors
+
+from cb_scripts.divisors import divisors, prime
 
 
 class TestDivisors(unittest.TestCase):
-
     def setUp(self):
         pass
 
@@ -23,5 +23,5 @@ class TestDivisors(unittest.TestCase):
         self.assertNotEqual(divisors(6), [1, 2, 3, 7])
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

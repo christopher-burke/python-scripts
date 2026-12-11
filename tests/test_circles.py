@@ -2,10 +2,10 @@
 
 """Unittest for circles.py."""
 
-
 import unittest
-from circles import circle_area, circle_circumference
 from math import pi as π
+
+from cb_scripts.circles import circle_area, circle_circumference
 
 
 class TestCircleArea(unittest.TestCase):
@@ -24,7 +24,7 @@ class TestCircleArea(unittest.TestCase):
 
     def test_types(self):
         """Test types of radii, ensure type errors are raised."""
-        self.assertRaises(TypeError, circle_area, 2+5j)
+        self.assertRaises(TypeError, circle_area, 2 + 5j)
         self.assertRaises(TypeError, circle_area, True)
         self.assertRaises(TypeError, circle_area, "maths")
 
@@ -34,10 +34,8 @@ class TestCircleCircumference(unittest.TestCase):
 
     def test_circumference(self):
         """Test circumference radius >= 0."""
-        self.assertAlmostEqual(
-            circle_circumference(1), 6.28319, places=5)
-        self.assertAlmostEqual(
-            circle_circumference(radius=1), 6.28319, places=5)
+        self.assertAlmostEqual(circle_circumference(1), 6.28319, places=5)
+        self.assertAlmostEqual(circle_circumference(radius=1), 6.28319, places=5)
         self.assertAlmostEqual(circle_circumference(0), 0)
         self.assertAlmostEqual(circle_circumference(2.1), 13.19469, places=5)
 
@@ -47,10 +45,10 @@ class TestCircleCircumference(unittest.TestCase):
 
     def test_types(self):
         """Test types of radii, ensure type errors are raised."""
-        self.assertRaises(TypeError, circle_circumference, 2+5j)
+        self.assertRaises(TypeError, circle_circumference, 2 + 5j)
         self.assertRaises(TypeError, circle_circumference, True)
         self.assertRaises(TypeError, circle_circumference, "maths")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

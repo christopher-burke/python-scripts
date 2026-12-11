@@ -1,5 +1,6 @@
 import unittest
-from breathe import breathe
+
+from cb_scripts.breathe import breathe
 
 
 class TestBreathe(unittest.TestCase):
@@ -10,5 +11,5 @@ class TestBreathe(unittest.TestCase):
         self.assertEqual(breathe(-1, -1), None)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

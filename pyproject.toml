@@ -1,5 +1,91 @@
 [build-system]
-# These are the assumed default build requirements from pip:
-# https://pip.pypa.io/en/stable/reference/pip/#pep-517-and-518-support
-requires = ["setuptools>=43.0.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "cb_scripts"
+version = "0.1.0"
+description = "Python scripts and CLI utilities."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Christopher Burke" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "beautifulsoup4",
+    "pyperclip",
+    "requests",
+    "schedule",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/christopher-burke/python-scripts"
+Repository = "https://github.com/christopher-burke/python-scripts"
+Issues = "https://github.com/christopher-burke/python-scripts/issues"
+
+[project.scripts]
+action_verb = "cb_scripts.cli:action_verb"
+breathe = "cb_scripts.cli:breathe"
+clipboardhistory = "cb_scripts.cli:clipboardhistory"
+greet = "cb_scripts.cli:greet"
+hourchime = "cb_scripts.cli:hourchime"
+next_action = "cb_scripts.cli:next_action"
+programming_quote = "cb_scripts.cli:programming_quote"
+randompw = "cb_scripts.cli:randompw"
+
+[tool.setuptools.packages.find]
+include = ["cb_scripts*"]
+
+[tool.setuptools.package-data]
+cb_scripts = [
+    "data/json/*.json",
+    "data/stpatty/*.txt",
+    "data/templates/*.md",
+    "nameo/templates/*.html",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # handled by ruff format
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

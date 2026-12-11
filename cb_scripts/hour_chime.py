@@ -3,20 +3,21 @@
 
 """Play sound file at the top of every hour.
 
-    Full path to sound file
+Full path to sound file
 
-    Requires:
-    shell from dev_utils.
-    schedule package : https://github.com/dbader/schedule
+Requires:
+shell from dev_utils.
+schedule package : https://github.com/dbader/schedule
 
 """
 
-
 import sys
-import schedule
 import time
-from dev_utils import shell
 from functools import partial
+
+import schedule
+
+from cb_scripts.dev_utils import shell
 
 
 def alert(sound):
@@ -25,7 +26,7 @@ def alert(sound):
     Using shell from dev_tools, play the sound path file
     with the afplay command (macOS).
     """
-    return shell(f'afplay {sound}')
+    return shell(f"afplay {sound}")
 
 
 if __name__ == "__main__":
