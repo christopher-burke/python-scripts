@@ -2,11 +2,10 @@
 
 These are python scripts I have created, modified or used. Some scripts are for fun, while others have valuable use in production.
 
-There's now 164 python files in this repo.
+There's now 167 python files in this repo.
 
 | Script  | DocString |
 | ------------- | ------------- |
-|<a href="./setup.py">setup.py</a>|No docstring provided.|
 |<a href="./cb_scripts/nums_square_cube.py">cb\_scripts/nums\_square\_cube.py</a>|Squares and Cubes for a range of numbers.|
 |<a href="./cb_scripts/remove_common_words.py">cb\_scripts/remove\_common\_words.py</a>|Remove common words from text.|
 |<a href="./cb_scripts/swapi.py">cb\_scripts/swapi.py</a>|Python Generator - Crawl Star Wars API (swapi.io).|
@@ -65,7 +64,7 @@ There's now 164 python files in this repo.
 |<a href="./cb_scripts/ifttt/ifttt_event_trigger.py">cb\_scripts/ifttt/ifttt\_event\_trigger.py</a>|IFTTT Maker Webhooks event trigger.|
 |<a href="./cb_scripts/circles.py">cb\_scripts/circles.py</a>|No docstring provided.|
 |<a href="./cb_scripts/time_zone.py">cb\_scripts/time\_zone.py</a>|Time Zone - Resolve what time is it?|
-|<a href="./cb_scripts/iTunes.py">cb\_scripts/iTunes.py</a>|Python Script to get the Track, Artist and Album from iTunes. |
+|<a href="./cb_scripts/iTunes.py">cb\_scripts/iTunes.py</a>|Python Script to get the Track, Artist and Album from iTunes.|
 |<a href="./cb_scripts/traffic_light.py">cb\_scripts/traffic\_light.py</a>|Traffic light simulation.|
 |<a href="./cb_scripts/images/convert.py">cb\_scripts/images/convert.py</a>|Convert an image using Pillow.|
 |<a href="./cb_scripts/bored.py">cb\_scripts/bored.py</a>|Bored - Suggest an activity with boredapi.com.|
@@ -111,6 +110,7 @@ There's now 164 python files in this repo.
 |<a href="./cb_scripts/city_times/__init__.py">cb\_scripts/city\_times/\_\_init\_\_.py</a>|No docstring provided.|
 |<a href="./cb_scripts/city_times/app.py">cb\_scripts/city\_times/app.py</a>|No docstring provided.|
 |<a href="./cb_scripts/lock_screen.py">cb\_scripts/lock\_screen.py</a>|Lock the Screen.|
+|<a href="./cb_scripts/isomorphic.py">cb\_scripts/isomorphic.py</a>|Isomorphic strings.|
 |<a href="./cb_scripts/wordle_starter.py">cb\_scripts/wordle\_starter.py</a>|Wordle word starter.|
 |<a href="./cb_scripts/biggest_file.py">cb\_scripts/biggest\_file.py</a>|Find Biggest file.|
 |<a href="./cb_scripts/indenter.py">cb\_scripts/indenter.py</a>|Indentor using context manager.|
@@ -118,8 +118,10 @@ There's now 164 python files in this repo.
 |<a href="./cb_scripts/meaning.py">cb\_scripts/meaning.py</a>|Look up the meaning of a word.|
 |<a href="./cb_scripts/mouse_mover.py">cb\_scripts/mouse\_mover.py</a>|Mouse Mover.|
 |<a href="./cb_scripts/tw.py">cb\_scripts/tw.py</a>|Wrapper for textwrap module.|
+|<a href="./cb_scripts/stpatty.py">cb\_scripts/stpatty.py</a>|St.Patrick's Day blessing.|
 |<a href="./cb_scripts/breathe.py">cb\_scripts/breathe.py</a>|Rhythmic breathing.|
 |<a href="./cb_scripts/location.py">cb\_scripts/location.py</a>|Location data based on External IP address.|
+|<a href="./cb_scripts/cli.py">cb\_scripts/cli.py</a>|CLI entry points for cb_scripts.|
 |<a href="./cb_scripts/five_oclock_whistle.py">cb\_scripts/five\_oclock\_whistle.py</a>|Five O'clock Whistle.|
 |<a href="./cb_scripts/find_all_links.py">cb\_scripts/find\_all\_links.py</a>|Find all links from url.|
 |<a href="./cb_scripts/random_name.py">cb\_scripts/random\_name.py</a>|Random Name - Generate a random name.|
@@ -152,6 +154,7 @@ There's now 164 python files in this repo.
 |<a href="./cb_scripts/execution_time.py">cb\_scripts/execution\_time.py</a>|Execution Time.|
 |<a href="./cb_scripts/list_virtualenvs.py">cb\_scripts/list\_virtualenvs.py</a>|List all virtualenvs.|
 |<a href="./cb_scripts/dev_utils.py">cb\_scripts/dev\_utils.py</a>|Collection of Utilities.|
+|<a href="./cb_scripts/clone-github.py">cb\_scripts/clone-github.py</a>|Clone GitHub Repos.|
 |<a href="./cb_scripts/itertools_recipes.py">cb\_scripts/itertools\_recipes.py</a>|Itertools Recipes.|
 |<a href="./cb_scripts/mta_service.py">cb\_scripts/mta\_service.py</a>|Python Script to get the status of MTA Service.|
 |<a href="./cb_scripts/move_folder_files.py">cb\_scripts/move\_folder\_files.py</a>|Move files to another folder.|
